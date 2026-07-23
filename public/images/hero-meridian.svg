@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#EDE8DF"/>
+  <path d="M0 520 Q300 380 600 520 T1200 480" stroke="#3D2E24" stroke-width="1" opacity="0.3" fill="none"/>
+  <path d="M0 560 Q400 420 700 560 T1200 520" stroke="#3D2E24" stroke-width="0.75" opacity="0.2" fill="none"/>
+  <rect x="200" y="160" width="800" height="480" stroke="#6B4C3B" stroke-width="1" opacity="0.2"/>
+  <line x1="200" y1="280" x2="1000" y2="280" stroke="#3D2E24" stroke-width="0.5" opacity="0.15"/>
+  <line x1="200" y1="400" x2="1000" y2="400" stroke="#3D2E24" stroke-width="0.5" opacity="0.15"/>
+  <line x1="200" y1="520" x2="1000" y2="520" stroke="#3D2E24" stroke-width="0.5" opacity="0.15"/>
+  <text x="600" y="720" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="#6B4C3B" opacity="0.5" letter-spacing="0.3em">MERIDIAN  PLATE II</text>
+</svg>

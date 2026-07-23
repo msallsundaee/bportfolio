@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" fill="none">
+  <rect width="600" height="750" fill="#EAE3D8"/>
+  <rect x="40" y="40" width="520" height="670" stroke="#2C2416" stroke-width="1" opacity="0.2"/>
+  <ellipse cx="300" cy="280" rx="90" ry="110" stroke="#5C3D2E" stroke-width="1.5" opacity="0.35"/>
+  <path d="M160 620 Q300 520 440 620" stroke="#5C3D2E" stroke-width="1.5" opacity="0.35" fill="none"/>
+  <text x="300" y="700" text-anchor="middle" font-family="Georgia, serif" font-size="12" fill="#6B4C3B" opacity="0.45" letter-spacing="0.2em">PORTRAIT STUDY</text>
+</svg>
