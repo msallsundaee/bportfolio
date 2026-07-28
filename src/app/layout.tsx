@@ -1,35 +1,32 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  Geist,
-  Geist_Mono,
-  JetBrains_Mono,
-} from "next/font/google";
+import { Anton, JetBrains_Mono, Newsreader } from "next/font/google";
 
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
+/** Masthead and display headlines. Condensed, heavy, poster-scale. */
+const anton = Anton({
   subsets: ["latin"],
-  variable: "--font-serif",
-  weight: ["400", "500", "600", "700"],
+  weight: "400",
+  variable: "--font-display",
+  display: "swap",
 });
 
+/** Running text. A serif drawn for news reading, not for wedding invitations. */
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  variable: "--font-text",
+  display: "swap",
+  style: ["normal", "italic"],
+});
+
+/** Folios, slugs, bylines, and every piece of metadata. */
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-});
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -50,12 +47,18 @@ export default function RootLayout({
       lang={siteConfig.locale}
       className={cn(
         "h-full antialiased",
-        cormorant.variable,
-        geistSans.variable,
-        geistMono.variable,
+        anton.variable,
+        newsreader.variable,
         jetbrainsMono.variable,
       )}
     >
+      <head>
+        {/* Scroll reveals are server-rendered hidden. Without JS they would
+            never un-hide, so force their final state when scripts are off. */}
+        <noscript>
+          <style>{`.reveal-root,.reveal-mask>*{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

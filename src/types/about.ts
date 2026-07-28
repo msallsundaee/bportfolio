@@ -6,9 +6,11 @@ export type JourneyEntry = {
 
 export type AboutContent = {
   biography: string;
-  journey: JourneyEntry[];
-  philosophy: string;
-  interests: string[];
-  photo: string;
-  photoCaption: string;
+  /** Written in Bea's own voice, omitted until she supplies it. */
+  philosophy?: string;
+  /** Personal, not inferable from code, omitted until she supplies it. */
+  interests?: string[];
+  journey?: JourneyEntry[];
+  photo?: string;
+  photoCaption?: string;
 };

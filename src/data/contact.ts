@@ -1,12 +1,12 @@
 import type { ContactInfo } from "@/types/contact";
 
 export const contactInfo: ContactInfo = {
-  email: "hello@blakemorrison.dev",
-  github: "https://github.com/blakemorrison",
-  linkedin: "https://linkedin.com/in/blakemorrison",
-  resume: "/resume/blake-morrison-resume.pdf",
+  email: "bacaling.beaclarise@gmail.com",
+  github: "https://github.com/msallsundaee",
+  linkedin: "https://www.linkedin.com/in/bea-clarise-bacaling-054114295/",
+  // resume intentionally omitted until Bea provides a PDF.
   availability: {
     status: "open",
-    message: "Accepting freelance commissions and full-time opportunities for Q3 2026.",
+    message: "Available for full-time roles and freelance commissions.",
   },
 };

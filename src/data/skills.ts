@@ -1,5 +1,9 @@
 import type { Skill } from "@/types/skill";
 
+/**
+ * Every entry below is a technology Bea has actually shipped with, verified
+ * against the source of her projects, not an aspirational list.
+ */
 export const skills: Skill[] = [
   { name: "TypeScript", category: "Languages" },
   { name: "JavaScript", category: "Languages" },
@@ -8,33 +12,42 @@ export const skills: Skill[] = [
   { name: "HTML", category: "Languages" },
   { name: "CSS", category: "Languages" },
 
-  { name: "React", category: "Frontend" },
-  { name: "Next.js", category: "Frontend" },
+  { name: "React", category: "Frontend", note: "GitCook, LuckyBingo" },
+  { name: "Next.js", category: "Frontend", note: "LuckyBingo, SnappBooth" },
+  { name: "Astro", category: "Frontend", note: "Jojo Potato, Parasat HD" },
+  { name: "SvelteKit", category: "Frontend", note: "HearMeOut" },
   { name: "Tailwind CSS", category: "Frontend" },
-  { name: "Motion", category: "Frontend" },
-  { name: "Accessibility (WCAG)", category: "Frontend" },
+  { name: "TanStack Query", category: "Frontend" },
+  { name: "Zustand", category: "Frontend" },
+  { name: "Radix UI", category: "Frontend" },
 
-  { name: "Node.js", category: "Backend" },
+  { name: "Django", category: "Backend", note: "GitCook" },
+  { name: "Django REST Framework", category: "Backend" },
+  { name: "FastAPI", category: "Backend", note: "LuckyBingo" },
+  { name: "Payload CMS", category: "Backend", note: "HearMeOut" },
+  { name: "WebSockets", category: "Backend" },
   { name: "REST APIs", category: "Backend" },
-  { name: "Server Actions", category: "Backend" },
+  { name: "Better Auth", category: "Backend" },
+  { name: "JWT authentication", category: "Backend" },
 
   { name: "PostgreSQL", category: "Database" },
-  { name: "Redis", category: "Database" },
-  { name: "Prisma", category: "Database" },
+  { name: "Drizzle ORM", category: "Database" },
+  { name: "Supabase", category: "Database" },
+  { name: "SQLite", category: "Database" },
 
-  { name: "Git", category: "Tools" },
-  { name: "Figma", category: "Tools" },
-  { name: "Vercel", category: "Tools" },
+  { name: "Git & GitHub", category: "Tools" },
   { name: "Docker", category: "Tools" },
+  { name: "GitHub Actions", category: "Tools" },
+  { name: "Vercel", category: "Tools" },
+  { name: "Playwright", category: "Tools" },
+  { name: "Vitest", category: "Tools" },
+  { name: "k6", category: "Tools", note: "Load testing" },
+  { name: "Cloudinary", category: "Tools" },
+  { name: "Resend", category: "Tools" },
 
-  { name: "Typographic Systems", category: "Design" },
-  { name: "Editorial Layout", category: "Design" },
-  { name: "Design Systems", category: "Design" },
-  { name: "Information Architecture", category: "Design" },
-
-  { name: "Rust", category: "Currently Learning", note: "Systems programming" },
-  { name: "WebGPU", category: "Currently Learning", note: "Generative graphics" },
-  { name: "Local-first sync", category: "Currently Learning", note: "CRDTs & offline apps" },
+  { name: "UI/UX Design", category: "Design" },
+  { name: "Graphic Design", category: "Design" },
+  { name: "Technical Documentation", category: "Design" },
 ];
 
 export const skillCategories = [

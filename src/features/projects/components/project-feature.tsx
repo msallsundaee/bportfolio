@@ -1,70 +1,43 @@
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeftIcon } from "@phosphor-icons/react/dist/ssr";
 
-import { Reveal } from "@/components/animations/reveal";
-import { Figure, Ornament, Rule, Section } from "@/components/editorial";
+import { DrawRule, Masked, Reveal } from "@/components/animations/reveal";
+import { Figure, PageContainer, Rule, Section } from "@/components/editorial";
 import { EditorialLink } from "@/components/shared/editorial-link";
-import { Body, Caption, Heading, Label, Overline } from "@/components/typography";
+import { Body, Caption, Deck, Headline, Meta, Nameplate } from "@/components/typography";
 import type { Project } from "@/types/project";
+import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-function ProjectMeta({ project }: { project: Project }) {
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[0.65rem] tracking-[0.2em] uppercase text-ink-muted">
-      <span>No. {String(project.index).padStart(2, "0")}</span>
-      <Ornament className="text-[0.5rem]" />
-      <span>{project.year}</span>
-    </div>
-  );
+/* ---------------------------------------------------------- shared parts */
+
+/**
+ * Break a single long paragraph into roughly equal parts on sentence
+ * boundaries, so architecture notes set as real columns rather than one slab.
+ */
+function splitIntoParagraphs(text: string, parts: number): string[] {
+  const sentences = text.match(/[^.]+\.(?:\s|$)/g)?.map((s) => s.trim());
+  if (!sentences || sentences.length < parts) return [text];
+
+  const perPart = Math.ceil(sentences.length / parts);
+  return Array.from({ length: parts }, (_, i) =>
+    sentences.slice(i * perPart, (i + 1) * perPart).join(" "),
+  ).filter(Boolean);
 }
 
-function ProjectLinks({ project }: { project: Project }) {
+/** Stack set as a ruled table, the way a catalogue lists materials. */
+function StackTable({ stack, className }: { stack: string[]; className?: string }) {
   return (
-    <div className="flex flex-wrap gap-6">
-      <EditorialLink href={project.github} variant="text" external>
-        GitHub
-      </EditorialLink>
-      {project.liveDemo ? (
-        <EditorialLink href={project.liveDemo} variant="text" external>
-          Live Demo
-        </EditorialLink>
-      ) : null}
-    </div>
-  );
-}
-
-function ContentBlock({
-  label,
-  children,
-}: {
-  label: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div>
-      <Label className="mb-3 block text-accent">{label}</Label>
-      <Body className="text-sm leading-[1.8] sm:text-base">{children}</Body>
-    </div>
-  );
-}
-
-function ListBlock({
-  label,
-  items,
-}: {
-  label: string;
-  items: string[];
-}) {
-  return (
-    <div>
-      <Label className="mb-3 block text-accent">{label}</Label>
-      <ul className="space-y-2">
-        {items.map((item) => (
+    <div className={className}>
+      <Meta className="block text-ink-faint">Built with</Meta>
+      <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-2">
+        {stack.map((tech) => (
           <li
-            key={item}
-            className="flex gap-3 text-sm leading-relaxed text-ink/90 sm:text-base"
+            key={tech}
+            className="border border-rule px-2 py-1 font-[family-name:var(--font-mono)] text-[0.65rem] tracking-[0.08em] text-ink-muted"
           >
-            <span className="mt-2 size-1 shrink-0 bg-accent/60" aria-hidden />
-            {item}
+            {tech}
           </li>
         ))}
       </ul>
@@ -72,292 +45,466 @@ function ListBlock({
   );
 }
 
-function TechStack({ stack }: { stack: string[] }) {
+/** Numbered feature list. Numerals in accent, hairline above each row. */
+function FeatureList({
+  items,
+  columns = 1,
+  className,
+}: {
+  items: string[];
+  columns?: 1 | 2;
+  className?: string;
+}) {
+  if (items.length === 0) return null;
+
   return (
-    <div className="flex flex-wrap gap-2">
-      {stack.map((tech) => (
-        <span
-          key={tech}
-          className="border border-rule px-2.5 py-1 font-mono text-[0.65rem] tracking-wide uppercase text-ink-muted"
-        >
-          {tech}
-        </span>
-      ))}
+    <div className={className}>
+      <Meta className="block text-ink-faint">What it does</Meta>
+      <ol
+        className={cn(
+          "mt-3",
+          columns === 2 && "sm:grid sm:grid-cols-2 sm:gap-x-8",
+        )}
+      >
+        {items.map((item, i) => (
+          <li
+            key={item}
+            className="flex gap-3 border-t border-rule py-2.5 font-[family-name:var(--font-text)] text-[0.95rem] leading-snug text-ink"
+          >
+            <span className="mt-[3px] shrink-0 font-[family-name:var(--font-mono)] text-[0.6rem] text-accent">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 }
 
-function Gallery({ images, title }: { images: string[]; title: string }) {
+/** Bea's honest scope on team projects. Reversed out so it cannot be missed. */
+function Contribution({ project }: { project: Project }) {
+  if (!project.contribution) return null;
+
   return (
-    <div className="editorial-grid gap-4">
-      {images.map((src, i) => (
-        <Figure
-          key={src}
-          caption={`${title} — Fig. ${i + 1}`}
-          className={cn(
-            i === 0 ? "col-span-12 md:col-span-8" : "col-span-12 md:col-span-4",
-          )}
-        >
-          <div className="relative aspect-[16/10] overflow-hidden border border-rule bg-secondary">
+    <div className="bg-ink p-6 text-paper lg:p-7">
+      <Meta className="block text-paper/50">My contribution</Meta>
+      <p className="mt-3 font-[family-name:var(--font-text)] text-[1rem] leading-[1.6] text-paper">
+        {project.contribution}
+      </p>
+    </div>
+  );
+}
+
+function ProjectLinks({ project }: { project: Project }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+      {project.liveDemo ? (
+        project.liveDemoOffline ? (
+          <Meta className="text-ink-faint">
+            {project.liveDemo.replace(/^https?:\/\//, "")} is offline
+          </Meta>
+        ) : (
+          <EditorialLink href={project.liveDemo} variant="text" external>
+            Visit site
+          </EditorialLink>
+        )
+      ) : null}
+
+      {project.github ? (
+        <EditorialLink href={project.github} variant="text" external>
+          Source
+        </EditorialLink>
+      ) : (
+        <Meta className="text-ink-faint">Private repository</Meta>
+      )}
+    </div>
+  );
+}
+
+/** Standing head for every spread: number, title, standfirst. */
+function SpreadHead({
+  project,
+  size = "large",
+}: {
+  project: Project;
+  size?: "large" | "huge";
+}) {
+  return (
+    <>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <Meta className="text-accent">{project.context}</Meta>
+        <Meta className="text-ink-faint">
+          {project.year} / No. {String(project.index).padStart(2, "0")}
+        </Meta>
+      </div>
+
+      {size === "huge" ? (
+        <Nameplate as="h2" className="mt-4 text-ink">
+          <Masked>{project.title}</Masked>
+        </Nameplate>
+      ) : (
+        <Headline as="h2" className="mt-4 text-ink">
+          <Masked>{project.title}</Masked>
+        </Headline>
+      )}
+
+      <Deck className="mt-4 max-w-[46ch]">{project.subtitle}</Deck>
+    </>
+  );
+}
+
+/* -------------------------------------------------------------- layouts */
+
+/**
+ * A. OPENING SPREAD
+ * Full-bleed plate, then the story falls into a wide text column with a drop
+ * cap and the apparatus ruled off to the side.
+ */
+function SpreadOpening({ project }: { project: Project }) {
+  return (
+    <>
+      <PageContainer>
+        <SpreadHead project={project} size="huge" />
+      </PageContainer>
+
+      <Reveal className="mt-10 lg:mt-14">
+        <div className="bleed border-y border-rule bg-paper-tint">
+          <div className="relative aspect-[16/9] max-h-[74vh] w-full">
             <Image
-              src={src}
-              alt={`${title} gallery ${i + 1}`}
+              src={project.heroImage}
+              alt={`${project.title} interface`}
               fill
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 33vw"
+              sizes="100vw"
+              className="halftone object-cover object-top"
+            />
+          </div>
+        </div>
+      </Reveal>
+
+      <PageContainer className="mt-3">
+        <Caption>
+          <span className="text-accent">Fig. {project.index}.1</span>{" "}
+          {project.title} home page
+        </Caption>
+      </PageContainer>
+
+      <PageContainer className="mt-12 lg:mt-16">
+        {/* Prose against the apparatus. The stack is short, so it sits alone
+            here and the long feature list runs full measure underneath. */}
+        <div className="press-grid gap-y-10">
+          <Reveal className="col-span-12 lg:col-span-7">
+            <Body className="drop-cap text-[1.1rem] leading-[1.68]">
+              {project.summary}
+            </Body>
+            {project.solution ? (
+              <Body className="mt-5">{project.solution}</Body>
+            ) : null}
+          </Reveal>
+
+          <div className="col-span-12 lg:col-span-4 lg:col-start-9 lg:col-rule">
+            <Reveal>
+              <StackTable stack={project.techStack} />
+            </Reveal>
+            <Reveal delay={0.1}>
+              <div className="mt-8">
+                <ProjectLinks project={project} />
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        <div className="press-grid mt-12 gap-y-10">
+          <Reveal className="col-span-12 lg:col-span-7">
+            <FeatureList items={project.keyFeatures} columns={2} />
+          </Reveal>
+          {project.contribution ? (
+            <Reveal delay={0.06} className="col-span-12 lg:col-span-4 lg:col-start-9">
+              <Contribution project={project} />
+            </Reveal>
+          ) : null}
+        </div>
+      </PageContainer>
+    </>
+  );
+}
+
+/**
+ * B. TYPOGRAPHIC SPREAD
+ * No photograph. For work that cannot be shown, the type does the work:
+ * oversized title, the feature list set as the main event in three columns.
+ */
+function SpreadTypographic({ project }: { project: Project }) {
+  return (
+    <PageContainer>
+      <SpreadHead project={project} size="huge" />
+
+      <DrawRule weight="thick" className="mt-8" />
+
+      <div className="press-grid mt-8 gap-y-10">
+        <Reveal className="col-span-12 lg:col-span-5">
+          <Body className="text-[1.1rem] leading-[1.68]">{project.summary}</Body>
+          <div className="mt-8">
+            <ProjectLinks project={project} />
+          </div>
+        </Reveal>
+
+        <Reveal delay={0.06} className="col-span-12 lg:col-span-6 lg:col-start-7 lg:col-rule">
+          {project.solution ? (
+            <div className="measure-2 font-[family-name:var(--font-text)] text-[0.98rem] leading-[1.6] text-ink">
+              {splitIntoParagraphs(project.solution, 2).map((para) => (
+                <p key={para.slice(0, 24)}>{para}</p>
+              ))}
+            </div>
+          ) : null}
+        </Reveal>
+      </div>
+
+      <Reveal className="mt-14">
+        <FeatureList items={project.keyFeatures} columns={2} />
+      </Reveal>
+
+      <Reveal className="mt-12">
+        <StackTable stack={project.techStack} />
+      </Reveal>
+
+      {project.contribution ? (
+        <Reveal className="mt-12">
+          <Contribution project={project} />
+        </Reveal>
+      ) : null}
+    </PageContainer>
+  );
+}
+
+/**
+ * C. REVERSE SPREAD
+ * Narrow text column on the left, tall plate on the right. The mirror of the
+ * lead story on the front page, so the eye resets.
+ */
+function SpreadReverse({ project }: { project: Project }) {
+  return (
+    <PageContainer>
+      <div className="press-grid items-start gap-y-10">
+        <div className="col-span-12 lg:col-span-5">
+          <SpreadHead project={project} />
+
+          <Rule className="my-6" />
+
+          <Reveal>
+            <Body>{project.summary}</Body>
+            {project.solution ? (
+              <Body className="mt-4 text-[0.98rem] text-ink-muted">
+                {project.solution}
+              </Body>
+            ) : null}
+          </Reveal>
+
+          <Reveal delay={0.06}>
+            <StackTable stack={project.techStack} className="mt-8" />
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="mt-8">
+              <ProjectLinks project={project} />
+            </div>
+          </Reveal>
+        </div>
+
+        <Reveal delay={0.08} className="col-span-12 lg:col-span-6 lg:col-start-7">
+          <Figure
+            index={`Fig. ${project.index}.1`}
+            caption={`${project.title} interface`}
+          >
+            <div className="relative aspect-[4/3] w-full overflow-hidden border border-rule bg-paper-tint">
+              <Image
+                src={project.heroImage}
+                alt={`${project.title} interface`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="halftone object-cover object-top"
+              />
+            </div>
+          </Figure>
+        </Reveal>
+      </div>
+
+      <div className="press-grid mt-12 gap-y-10">
+        <Reveal className="col-span-12 lg:col-span-7">
+          <FeatureList items={project.keyFeatures} columns={2} />
+        </Reveal>
+        {project.contribution ? (
+          <Reveal delay={0.06} className="col-span-12 lg:col-span-4 lg:col-start-9">
+            <Contribution project={project} />
+          </Reveal>
+        ) : null}
+      </div>
+    </PageContainer>
+  );
+}
+
+/**
+ * D. STACKED SPREAD
+ * Title across the full measure, plate beneath it at panorama crop, then the
+ * text sets in three real columns underneath. The most print-like of the four.
+ */
+function SpreadStacked({ project }: { project: Project }) {
+  return (
+    <PageContainer>
+      <SpreadHead project={project} />
+
+      <Reveal className="mt-8">
+        <Figure
+          index={`Fig. ${project.index}.1`}
+          caption={`${project.title} interface`}
+        >
+          <div className="relative aspect-[21/9] w-full overflow-hidden border border-rule bg-paper-tint">
+            <Image
+              src={project.heroImage}
+              alt={`${project.title} interface`}
+              fill
+              sizes="100vw"
+              className="halftone object-cover object-top"
             />
           </div>
         </Figure>
-      ))}
-    </div>
-  );
-}
-
-function LayoutSpread({ project }: { project: Project }) {
-  return (
-    <>
-      <div className="editorial-grid items-start gap-y-10">
-        <Reveal className="col-span-12 lg:col-span-7">
-          <div className="relative aspect-[4/3] overflow-hidden border border-rule bg-secondary lg:aspect-auto lg:min-h-[520px]">
-            <Image
-              src={project.heroImage}
-              alt={project.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              priority={project.featured}
-            />
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1} className="col-span-12 lg:col-span-5">
-          <ProjectMeta project={project} />
-          <Heading className="mt-4 mb-2">{project.title}</Heading>
-          <Caption className="mb-6 block text-sm normal-case tracking-normal">
-            {project.subtitle}
-          </Caption>
-          <Body className="mb-8 text-lg leading-relaxed">{project.summary}</Body>
-          <TechStack stack={project.techStack} />
-          <div className="mt-8">
-            <ProjectLinks project={project} />
-          </div>
-        </Reveal>
-      </div>
-
-      <Rule className="my-12 md:my-16" />
-
-      <div className="editorial-grid gap-y-10">
-        <Reveal className="col-span-12 md:col-span-6">
-          <ContentBlock label="The Problem">{project.problem}</ContentBlock>
-        </Reveal>
-        <Reveal delay={0.05} className="col-span-12 md:col-span-6">
-          <ContentBlock label="The Solution">{project.solution}</ContentBlock>
-        </Reveal>
-        <Reveal delay={0.1} className="col-span-12 md:col-span-4">
-          <ListBlock label="Key Features" items={project.keyFeatures} />
-        </Reveal>
-        <Reveal delay={0.15} className="col-span-12 md:col-span-4">
-          <ListBlock label="Challenges" items={project.challenges} />
-        </Reveal>
-        <Reveal delay={0.2} className="col-span-12 md:col-span-4">
-          <ListBlock label="Lessons Learned" items={project.lessonsLearned} />
-        </Reveal>
-      </div>
-
-      <Rule className="my-12 md:my-16" />
-      <Reveal>
-        <Overline className="mb-6 block">Gallery</Overline>
-        <Gallery images={project.gallery} title={project.title} />
-      </Reveal>
-    </>
-  );
-}
-
-function LayoutCentered({ project }: { project: Project }) {
-  return (
-    <>
-      <Reveal className="mx-auto max-w-3xl text-center">
-        <ProjectMeta project={project} />
-        <Heading className="mt-4 mb-2">{project.title}</Heading>
-        <Caption className="mb-8 block text-sm normal-case tracking-normal">
-          {project.subtitle}
-        </Caption>
       </Reveal>
 
-      <Reveal delay={0.1}>
-        <div className="relative mx-auto mt-8 aspect-[21/9] max-w-5xl overflow-hidden border border-rule bg-secondary">
-          <Image
-            src={project.heroImage}
-            alt={project.title}
-            fill
-            className="object-cover"
-            sizes="100vw"
-          />
+      <Reveal className="mt-10">
+        <div className="measure-3 text-[0.98rem] leading-[1.6]">
+          <p className="font-[family-name:var(--font-text)] text-ink">
+            {project.summary}
+          </p>
+          {project.solution ? (
+            <p className="font-[family-name:var(--font-text)] text-ink">
+              {project.solution}
+            </p>
+          ) : null}
         </div>
       </Reveal>
 
-      <Reveal delay={0.15} className="mx-auto mt-12 max-w-2xl">
-        <Body className="text-center text-lg leading-[1.85]">{project.summary}</Body>
-        <div className="mt-8 flex justify-center">
-          <TechStack stack={project.techStack} />
+      <div className="press-grid mt-12 gap-y-10">
+        <Reveal className="col-span-12 lg:col-span-5">
+          <FeatureList items={project.keyFeatures} />
+        </Reveal>
+
+        <div className="col-span-12 lg:col-span-6 lg:col-start-7 lg:col-rule">
+          <Reveal>
+            <StackTable stack={project.techStack} />
+          </Reveal>
+          {project.contribution ? (
+            <Reveal delay={0.06} className="mt-8">
+              <Contribution project={project} />
+            </Reveal>
+          ) : null}
+          <Reveal delay={0.1}>
+            <div className="mt-8">
+              <ProjectLinks project={project} />
+            </div>
+          </Reveal>
         </div>
-      </Reveal>
-
-      <Rule className="my-12 md:my-16" />
-
-      <div className="mx-auto max-w-2xl space-y-10">
-        <Reveal>
-          <ContentBlock label="The Problem">{project.problem}</ContentBlock>
-        </Reveal>
-        <Reveal delay={0.05}>
-          <ContentBlock label="The Solution">{project.solution}</ContentBlock>
-        </Reveal>
       </div>
-
-      <div className="editorial-grid mt-14 gap-y-10">
-        <Reveal className="col-span-12 lg:col-span-4">
-          <ListBlock label="Key Features" items={project.keyFeatures} />
-        </Reveal>
-        <Reveal delay={0.05} className="col-span-12 lg:col-span-4">
-          <ListBlock label="Challenges" items={project.challenges} />
-        </Reveal>
-        <Reveal delay={0.1} className="col-span-12 lg:col-span-4">
-          <ListBlock label="Lessons Learned" items={project.lessonsLearned} />
-        </Reveal>
-      </div>
-
-      <div className="mt-10 flex justify-center">
-        <ProjectLinks project={project} />
-      </div>
-
-      <Rule className="my-12 md:my-16" />
-      <Reveal>
-        <Gallery images={project.gallery} title={project.title} />
-      </Reveal>
-    </>
+    </PageContainer>
   );
 }
 
-function LayoutAsymmetric({ project }: { project: Project }) {
-  return (
-    <>
-      <div className="editorial-grid">
-        <Reveal className="col-span-12 lg:col-span-8">
-          <ProjectMeta project={project} />
-          <Heading className="mt-4 mb-8">{project.title}</Heading>
-          <Body className="max-w-prose text-xl leading-[1.85]">{project.summary}</Body>
-        </Reveal>
-        <Reveal delay={0.1} className="col-span-12 lg:col-span-4">
-          <div className="relative aspect-[3/4] overflow-hidden border border-rule bg-secondary">
-            <Image
-              src={project.heroImage}
-              alt={project.title}
-              fill
-              className="object-cover"
-              sizes="(max-width: 1024px) 100vw, 33vw"
-            />
-          </div>
-          <Caption className="mt-3 block">{project.subtitle}</Caption>
-        </Reveal>
-      </div>
+/* ------------------------------------------------------------- dispatch */
 
-      <Rule className="my-12 md:my-16" />
+/**
+ * Layout is chosen from the material, not from a rotating counter. Work with
+ * no usable screenshot gets the typographic treatment; everything else cycles
+ * so no two consecutive spreads share a family.
+ */
+function renderSpread(project: Project, imagePosition: number) {
+  if (project.gallery.length === 0) return <SpreadTypographic project={project} />;
+  if (project.featured) return <SpreadOpening project={project} />;
 
-      <div className="editorial-grid gap-y-10">
-        <Reveal className="col-span-12 lg:col-span-3">
-          <Overline className="mb-4 block">Tech Stack</Overline>
-          <TechStack stack={project.techStack} />
-          <div className="mt-8">
-            <ProjectLinks project={project} />
-          </div>
-        </Reveal>
-        <Reveal delay={0.05} className="col-span-12 lg:col-span-5">
-          <ContentBlock label="The Problem">{project.problem}</ContentBlock>
-          <div className="mt-8">
-            <ContentBlock label="The Solution">{project.solution}</ContentBlock>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1} className="col-span-12 lg:col-span-4">
-          <ListBlock label="Key Features" items={project.keyFeatures} />
-          <div className="mt-8">
-            <ListBlock label="Challenges" items={project.challenges} />
-          </div>
-          <div className="mt-8">
-            <ListBlock label="Lessons Learned" items={project.lessonsLearned} />
-          </div>
-        </Reveal>
-      </div>
-
-      <Rule className="my-12 md:my-16" />
-      <Reveal>
-        <Overline className="mb-6 block">Gallery</Overline>
-        <Gallery images={project.gallery} title={project.title} />
-      </Reveal>
-    </>
-  );
+  switch (imagePosition % 3) {
+    case 0:
+      return <SpreadReverse project={project} />;
+    case 1:
+      return <SpreadStacked project={project} />;
+    default:
+      return <SpreadOpening project={project} />;
+  }
 }
 
-const layouts = [LayoutSpread, LayoutCentered, LayoutAsymmetric] as const;
-
-export function ProjectFeature({ project }: { project: Project }) {
-  const Layout = layouts[(project.index - 1) % layouts.length];
-
+export function ProjectFeature({
+  project,
+  imagePosition,
+}: {
+  project: Project;
+  imagePosition: number;
+}) {
   return (
-    <Section id={project.slug} className="scroll-mt-24">
-      <Layout project={project} />
+    <Section id={project.slug} className="scroll-mt-20">
+      {renderSpread(project, imagePosition)}
     </Section>
   );
 }
 
-export function ProjectsMasthead() {
+/* ------------------------------------------------------- case-study chrome */
+
+/** Return path, set as a running head above the entry. */
+export function CaseHead({ project }: { project: Project }) {
   return (
-    <Reveal>
-      <div className="editorial-grid items-end border-b border-rule pb-10 md:pb-14">
-        <div className="col-span-12 lg:col-span-8">
-          <Overline className="mb-4 block">Selected Works</Overline>
-          <Heading>Projects</Heading>
-        </div>
-        <div className="col-span-12 lg:col-span-4 lg:text-right">
-          <Body className="text-sm leading-relaxed text-ink-muted">
-            Feature stories from recent commissions — each project documented with
-            the same care given to a museum catalog entry.
-          </Body>
-        </div>
+    <PageContainer className="pt-5 lg:pt-8">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-2.5">
+        <Link
+          href="/projects"
+          className="group inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.66rem] tracking-[0.18em] uppercase text-ink-muted transition-colors hover:text-accent"
+        >
+          <ArrowLeftIcon
+            size={12}
+            weight="bold"
+            aria-hidden
+            className="transition-transform duration-200 group-hover:-translate-x-0.5"
+          />
+          All projects
+        </Link>
+        <Meta className="text-ink-faint">
+          Entry {String(project.index).padStart(2, "0")} of{" "}
+          {String(projects.length).padStart(2, "0")}
+        </Meta>
       </div>
-    </Reveal>
+    </PageContainer>
   );
 }
 
-export function ProjectsTableOfContents({
-  projects,
-}: {
-  projects: Project[];
-}) {
+/** Turn to the previous or next entry. Wraps at both ends. */
+export function CasePagination({ project }: { project: Project }) {
+  const i = projects.findIndex((p) => p.slug === project.slug);
+  const previous = projects[(i - 1 + projects.length) % projects.length];
+  const next = projects[(i + 1) % projects.length];
+
   return (
-    <nav aria-label="Project index" className="mb-16 md:mb-20">
-      <Overline className="mb-6 block">Table of Contents</Overline>
-      <ol className="divide-y divide-rule border-y border-rule">
-        {projects.map((project) => (
-          <li key={project.slug}>
-            <a
-              href={`#${project.slug}`}
-              className="group flex flex-col gap-2 py-5 transition-colors hover:text-accent sm:flex-row sm:items-baseline sm:justify-between"
-            >
-              <span className="flex items-baseline gap-4">
-                <span className="font-mono text-xs text-accent">
-                  {String(project.index).padStart(2, "0")}
-                </span>
-                <span className="font-serif text-xl font-medium group-hover:text-accent">
-                  {project.title}
-                </span>
-              </span>
-              <span className="font-mono text-[0.65rem] tracking-widest uppercase text-ink-muted sm:pl-4">
-                {project.year}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    <PageContainer className="mt-20 mb-6 lg:mt-28">
+      <Rule weight="thick" />
+      <div className="grid grid-cols-1 sm:grid-cols-2">
+        <Link
+          href={`/projects/${previous.slug}`}
+          className="group border-b border-rule py-7 sm:border-r sm:pr-8"
+        >
+          <Meta className="block text-ink-faint transition-colors group-hover:text-accent">
+            Previous entry
+          </Meta>
+          <span className="display-tight mt-2 block text-[clamp(1.5rem,3vw,2.2rem)] text-ink transition-colors group-hover:text-accent">
+            {previous.title}
+          </span>
+        </Link>
+
+        <Link
+          href={`/projects/${next.slug}`}
+          className="group border-b border-rule py-7 sm:pl-8 sm:text-right"
+        >
+          <Meta className="block text-ink-faint transition-colors group-hover:text-accent">
+            Next entry
+          </Meta>
+          <span className="display-tight mt-2 block text-[clamp(1.5rem,3vw,2.2rem)] text-ink transition-colors group-hover:text-accent">
+            {next.title}
+          </span>
+        </Link>
+      </div>
+    </PageContainer>
   );
 }

@@ -1,4 +1,5 @@
 export type ExperienceType =
+  | "work"
   | "internship"
   | "education"
   | "project"

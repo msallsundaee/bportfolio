@@ -1,104 +1,214 @@
 import Image from "next/image";
 
-import { Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
+import { DrawRule, Masked, Reveal } from "@/components/animations/reveal";
 import {
+  Byline,
   Figure,
   PageContainer,
   PullQuote,
-  Rule,
   Section,
 } from "@/components/editorial";
-import { Body, Heading, Label, Overline } from "@/components/typography";
+import { EditorialLink } from "@/components/shared/editorial-link";
+import { Body, Caption, Deck, Headline, Meta, Subhead } from "@/components/typography";
 import { aboutContent } from "@/data/about";
+import { contactInfo } from "@/data/contact";
+import { experience } from "@/data/experience";
+import { siteConfig } from "@/data/site";
 
+/**
+ * THE PROFILE
+ *
+ * A feature article. Standing head, byline strip, portrait running in the
+ * outer column, and the body set in two real columns with a drop cap. The
+ * sections Bea has not written yet simply do not appear.
+ */
 export function AboutArticle() {
+  const { biography, photo, photoCaption, journey, philosophy, interests } =
+    aboutContent;
+
+  const role = experience.find((e) => e.type === "work");
+  const study = experience.find((e) => e.type === "education");
+
   return (
-    <Section>
-      <PageContainer className="py-16 md:py-24 lg:py-28">
-        <Reveal>
-          <div className="editorial-grid">
-            <div className="col-span-12 lg:col-span-8">
-              <Overline className="mb-4 block">Introduction</Overline>
-              <Heading className="mb-6">About the Author</Heading>
-              <Label className="block text-ink-muted">
-                A brief account of practice, influence, and intent
-              </Label>
-            </div>
+    <>
+      {/* Standing head */}
+      <Section aria-label="Profile masthead">
+        <PageContainer className="pt-8 lg:pt-12">
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-2.5">
+            <Meta className="text-ink">Profile</Meta>
+            <Meta>{siteConfig.location}</Meta>
           </div>
-        </Reveal>
 
-        <Rule className="my-10 md:my-14" />
+          <Headline as="h1" className="mt-8 max-w-[16ch] text-ink">
+            <Masked>Ink and</Masked>
+            <Masked delay={0.08}>Infrastructure</Masked>
+          </Headline>
 
-        <div className="editorial-grid gap-y-12">
-          <Reveal className="col-span-12 lg:col-span-7">
-            <Body className="drop-cap max-w-prose text-lg leading-[1.85]">
-              {aboutContent.biography}
-            </Body>
-          </Reveal>
+          <Deck className="mt-5 max-w-[54ch]">
+            A computer science undergraduate who spent two months shipping
+            production software for paying clients, then kept building.
+          </Deck>
 
-          <Reveal delay={0.1} className="col-span-12 lg:col-span-4 lg:col-start-9">
-            <Figure caption={aboutContent.photoCaption}>
-              <div className="relative aspect-[4/5] overflow-hidden border border-rule bg-secondary">
-                <Image
-                  src={aboutContent.photo}
-                  alt="Portrait"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                />
-              </div>
-            </Figure>
-          </Reveal>
+          <DrawRule className="mt-8" />
+
+          <Byline
+            className="mt-5"
+            items={[
+              { label: "Subject", value: siteConfig.name },
+              { label: "Discipline", value: siteConfig.role },
+              { label: "Based", value: siteConfig.location },
+              { label: "Edition", value: siteConfig.edition },
+            ]}
+          />
+        </PageContainer>
+      </Section>
+
+      {/* Body: portrait in the outer column, prose in the measure */}
+      <Section className="mt-14 lg:mt-20">
+        <PageContainer>
+          <div className="press-grid items-start gap-y-12">
+            <Reveal className="col-span-12 lg:col-span-4">
+              {photo ? (
+                <Figure caption={photoCaption}>
+                  <div className="relative aspect-[4/5] w-full overflow-hidden border border-rule bg-paper-tint">
+                    <Image
+                      src={photo}
+                      alt={`Portrait of ${siteConfig.name}`}
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      className="object-cover"
+                    />
+                  </div>
+                </Figure>
+              ) : null}
+            </Reveal>
+
+            <Reveal delay={0.08} className="col-span-12 lg:col-span-7 lg:col-start-6 lg:col-rule">
+              <Body className="drop-cap text-[1.1rem] leading-[1.7]">
+                {biography}
+              </Body>
+
+              <Body className="mt-6 text-[1.05rem] leading-[1.7]">
+                {siteConfig.introduction}
+              </Body>
+
+              {/* Facts run under the prose so both columns land together. */}
+              <dl className="mt-10 grid gap-x-8 sm:grid-cols-2">
+                {[
+                  role ? ["Most recent", `${role.title}, ${role.organization}`] : null,
+                  role ? ["Period", role.period] : null,
+                  study ? ["Reading", study.title] : null,
+                  study ? ["At", study.organization] : null,
+                ]
+                  .filter((x): x is string[] => Boolean(x))
+                  .map(([label, value]) => (
+                    <div key={label} className="border-t border-rule py-3">
+                      <Meta as="dt" className="block text-ink-faint">
+                        {label}
+                      </Meta>
+                      <dd className="mt-1 font-[family-name:var(--font-text)] text-[0.95rem] leading-snug text-ink">
+                        {value}
+                      </dd>
+                    </div>
+                  ))}
+              </dl>
+            </Reveal>
+          </div>
+        </PageContainer>
+      </Section>
+
+      {/* Plate: full-bleed supporting photograph */}
+      <Section aria-label="Plate" className="mt-16 lg:mt-24">
+        <div className="bleed border-y border-rule">
+          <div className="relative h-[38vh] min-h-[240px] w-full lg:h-[52vh]">
+            <Image
+              src="/editorial/stair-mono.jpg"
+              alt="A stone staircase, photographed in black and white"
+              fill
+              sizes="100vw"
+              className="object-cover grayscale"
+            />
+          </div>
         </div>
+        <PageContainer className="mt-2.5">
+          <Caption>Stone stair. Public domain.</Caption>
+        </PageContainer>
+      </Section>
 
-        <Rule className="my-14 md:my-20" />
+      {/* Optional sections, printed only when Bea has written them */}
+      {philosophy ? (
+        <Section className="mt-16 lg:mt-24">
+          <PageContainer>
+            <div className="press-grid">
+              <div className="col-span-12 lg:col-span-8 lg:col-start-3">
+                <PullQuote attribution="On practice">{philosophy}</PullQuote>
+              </div>
+            </div>
+          </PageContainer>
+        </Section>
+      ) : null}
 
-        <Reveal>
-          <Overline className="mb-8 block">Personal Journey</Overline>
-        </Reveal>
-
-        <Stagger className="editorial-grid gap-y-10">
-          {aboutContent.journey.map((entry) => (
-            <StaggerItem
-              key={entry.year}
-              className="col-span-12 border-t border-rule pt-6 sm:col-span-6 lg:col-span-3"
-            >
-              <span className="font-mono text-sm tracking-widest text-accent">
-                {entry.year}
-              </span>
-              <h3 className="mt-2 font-serif text-xl font-medium">
-                {entry.title}
-              </h3>
-              <Body className="mt-3 text-sm">{entry.text}</Body>
-            </StaggerItem>
-          ))}
-        </Stagger>
-
-        <div className="editorial-grid mt-16 gap-y-12 md:mt-24">
-          <Reveal className="col-span-12 lg:col-span-5 lg:col-start-2">
-            <PullQuote attribution="Development Philosophy">
-              {aboutContent.philosophy}
-            </PullQuote>
-          </Reveal>
-
-          <Reveal delay={0.1} className="col-span-12 lg:col-span-4 lg:col-start-8">
-            <Overline className="mb-6 block">Current Interests</Overline>
-            <ol className="space-y-4">
-              {aboutContent.interests.map((interest, index) => (
-                <li
-                  key={interest}
-                  className="flex gap-4 border-b border-rule pb-4 last:border-0"
-                >
-                  <span className="font-mono text-xs text-accent">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="font-serif text-lg leading-snug">{interest}</span>
+      {journey && journey.length > 0 ? (
+        <Section className="mt-16 lg:mt-24">
+          <PageContainer>
+            <Subhead className="text-ink">Working history</Subhead>
+            <DrawRule weight="thick" className="mt-4" />
+            <ol className="press-grid mt-8 gap-y-8">
+              {journey.map((entry) => (
+                <li key={entry.year} className="col-span-12 sm:col-span-6 lg:col-span-3">
+                  <Meta className="text-accent">{entry.year}</Meta>
+                  <h3 className="display-tight mt-2 text-xl text-ink">
+                    {entry.title}
+                  </h3>
+                  <Body className="mt-2 text-[0.95rem]">{entry.text}</Body>
                 </li>
               ))}
             </ol>
-          </Reveal>
-        </div>
-      </PageContainer>
-    </Section>
+          </PageContainer>
+        </Section>
+      ) : null}
+
+      {interests && interests.length > 0 ? (
+        <Section className="mt-16 lg:mt-24">
+          <PageContainer>
+            <Subhead className="text-ink">Currently reading around</Subhead>
+            <ol className="mt-6 max-w-[60ch]">
+              {interests.map((interest, i) => (
+                <li
+                  key={interest}
+                  className="flex gap-4 border-t border-rule py-3 font-[family-name:var(--font-text)] text-[1.05rem] text-ink"
+                >
+                  <span className="mt-1 font-[family-name:var(--font-mono)] text-[0.62rem] text-accent">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {interest}
+                </li>
+              ))}
+            </ol>
+          </PageContainer>
+        </Section>
+      ) : null}
+
+      {/* Turn to the next section */}
+      <Section className="mt-16 mb-4 lg:mt-24">
+        <PageContainer>
+          <DrawRule weight="thick" />
+          <div className="press-grid mt-6 items-center gap-y-6">
+            <Deck className="col-span-12 max-w-[40ch] lg:col-span-6">
+              The work itself is documented next, entry by entry.
+            </Deck>
+            <div className="col-span-12 flex flex-wrap gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end">
+              <EditorialLink href="/projects" variant="primary">
+                Selected Work
+              </EditorialLink>
+              <EditorialLink href={`mailto:${contactInfo.email}`} variant="secondary">
+                Get in touch
+              </EditorialLink>
+            </div>
+          </div>
+        </PageContainer>
+      </Section>
+    </>
   );
 }

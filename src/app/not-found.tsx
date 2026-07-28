@@ -1,19 +1,24 @@
-import { PageContainer } from "@/components/editorial";
+import { PageContainer, Rule } from "@/components/editorial";
 import { SiteShell } from "@/components/layout/site-shell";
-import { Heading } from "@/components/typography";
+import { EditorialLink } from "@/components/shared/editorial-link";
+import { Deck, Meta, Nameplate } from "@/components/typography";
 
 export default function NotFound() {
   return (
     <SiteShell>
       <main>
-        <PageContainer className="flex min-h-[50vh] flex-col items-center justify-center py-24 text-center">
-          <p className="mb-4 font-mono text-[0.65rem] tracking-[0.3em] uppercase text-ink-muted">
-            Errata
-          </p>
-          <Heading className="mb-4">Page Not Found</Heading>
-          <p className="max-w-md font-serif text-ink-muted">
-            The requested folio could not be located in this edition.
-          </p>
+        <PageContainer className="flex min-h-[62vh] flex-col justify-center py-20">
+          <Meta className="text-accent">Errata</Meta>
+          <Nameplate className="mt-4 text-ink">404</Nameplate>
+          <Rule weight="thick" className="mt-6" />
+          <Deck className="mt-6 max-w-[42ch]">
+            This page is not part of the present edition.
+          </Deck>
+          <div className="mt-8">
+            <EditorialLink href="/" variant="primary">
+              Front page
+            </EditorialLink>
+          </div>
         </PageContainer>
       </main>
     </SiteShell>

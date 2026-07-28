@@ -1,18 +1,20 @@
 import type { SiteConfig } from "@/types/site";
 
 export const siteConfig: SiteConfig = {
-  name: "Blake Morrison",
-  title: "Blake Morrison — Developer & Editorial Technologist",
+  name: "Bea Clarise Bacaling",
+  title: "Bea Clarise Bacaling / Full Stack Web Developer",
   description:
-    "A personal portfolio exploring software craft through the lens of editorial design, classical typography, and thoughtful engineering.",
+    "Selected work by Bea Clarise Bacaling, a full stack web developer building production websites and web applications.",
   url: "https://bportfolio.dev",
   locale: "en",
-  role: "Full-Stack Developer & Editorial Technologist",
-  tagline: "Building digital experiences with the patience of print and the precision of code.",
+  role: "Full Stack Web Developer",
+  tagline: "Production websites and web applications, built end to end.",
+  deck: "Payments, authentication, and real-time state. Six projects, shipped from the database to the interface.",
   introduction:
-    "I design and engineer web products that read like publications — structured, intentional, and made to be studied rather than scrolled past. My work sits at the intersection of typography, systems thinking, and full-stack development.",
+    "I build web products from the database to the interface: subscriber platforms with online payments, marketing sites for real brands, and real-time multiplayer applications. Recent client work was delivered at Veent Apps Inc.",
+  location: "Philippines",
   issue: "Vol. I",
   edition: "2026 Edition",
-  primaryCta: { label: "View Selected Works", href: "/projects" },
-  secondaryCta: { label: "Read the Introduction", href: "/about" },
+  primaryCta: { label: "Selected Work", href: "/projects" },
+  secondaryCta: { label: "Read Profile", href: "/about" },
 };

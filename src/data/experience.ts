@@ -1,63 +1,34 @@
 import type { Experience } from "@/types/experience";
 
+/**
+ * Sourced from Bea directly and from her pre-internship résumé. Roles are
+ * stated at the scope she actually held: engineering on Jojo Potato and
+ * Parasat, UI/UX design only on the CRM, WiFi Portal, and Event Scraper.
+ */
 export const experience: Experience[] = [
   {
-    id: "exp-intern-2023",
-    type: "internship",
-    title: "Engineering Intern",
-    organization: "Atelier Digital Studio",
-    period: "Jun 2023 — Aug 2023",
-    location: "Portland, OR",
+    id: "exp-veent-2026",
+    type: "work",
+    title: "Web Developer",
+    organization: "Veent Apps Inc.",
+    period: "Jun 2026 - Jul 2026",
     description:
-      "Contributed to accessibility audits and component library development for cultural institution clients.",
+      "Built and shipped two client web properties end to end, and contributed interface design to three internal products.",
     details: [
-      "Shipped WCAG 2.2 compliance tooling used across three client projects",
-      "Built reusable data visualization components in React",
+      "Developed jojopotato.ph, an Astro marketing site with a Leaflet branch locator and serverless contact and franchise forms",
+      "Developed parasat.tv, a subscriber application platform with Maya online payments, magic-link staff authentication, and a verification admin panel",
+      "UI/UX design only on the internal CRM, Veent WiFi Portal, and Event Scraper",
     ],
   },
   {
-    id: "exp-edu-bs",
+    id: "exp-edu-bscs",
     type: "education",
-    title: "B.S. Computer Science",
-    organization: "Reed College",
-    period: "2019 — 2023",
-    location: "Portland, OR",
+    title: "BS Computer Science",
+    organization: "University of Science and Technology of Southern Philippines",
+    period: "Present",
+    location: "Cagayan de Oro",
     description:
-      "Focused on human-computer interaction, digital humanities, and systems programming.",
-    details: [
-      "Thesis: Typographic Systems in Responsive Web Design",
-      "Teaching assistant for Introduction to Web Development",
-    ],
-  },
-  {
-    id: "exp-project-publication",
-    type: "project",
-    title: "Student Publication Platform",
-    organization: "Independent — Reed College",
-    period: "2021 — 2022",
-    description:
-      "Designed and built a publishing platform for the campus literary magazine, serving 200+ contributors.",
-    details: [
-      "Reduced editorial workflow time by 60% with structured submission forms",
-      "Introduced print-inspired web layouts adopted for three subsequent issues",
-    ],
-  },
-  {
-    id: "exp-milestone-oss",
-    type: "milestone",
-    title: "First Open Source Contribution",
-    organization: "MDX Community",
-    period: "Mar 2022",
-    description:
-      "Merged a documentation improvement PR that became part of the official MDX guides.",
-  },
-  {
-    id: "exp-milestone-freelance",
-    type: "milestone",
-    title: "Independent Practice Established",
-    organization: "Self-employed",
-    period: "Jan 2025",
-    description:
-      "Launched freelance practice specializing in editorial web design and full-stack development for creators and institutions.",
+      "Undergraduate study in computer science, with coursework spanning web development, parallel and distributed computing, and automata theory.",
+    details: ["Dean's Lister"],
   },
 ];

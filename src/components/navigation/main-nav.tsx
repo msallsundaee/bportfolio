@@ -1,46 +1,92 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 import { mainNavigation } from "@/data/navigation";
-import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 type MainNavProps = {
   className?: string;
   onNavigate?: () => void;
+  orientation?: "row" | "column";
 };
 
-export function MainNav({ className, onNavigate }: MainNavProps) {
-  return (
-    <nav className={cn("flex flex-col gap-6 sm:flex-row sm:gap-8", className)}>
-      {mainNavigation.map((item) => (
-        <Link
-          key={item.href}
-          href={item.href}
-          onClick={onNavigate}
-          className="font-mono text-[0.65rem] tracking-[0.2em] uppercase text-ink-muted transition-colors hover:text-accent"
-        >
-          {item.title}
-        </Link>
-      ))}
-    </nav>
-  );
-}
+/**
+ * The section index, numbered like a contents page. Each item reverses out
+ * to solid ink on hover, which is how a printed index marks a selection.
+ * The current section keeps a red numeral and a red rule beneath it.
+ */
+export function MainNav({
+  className,
+  onNavigate,
+  orientation = "row",
+}: MainNavProps) {
+  const pathname = usePathname();
 
-export function SiteMark({ className }: { className?: string }) {
   return (
-    <Link
-      href="/"
+    <nav
+      aria-label="Sections"
       className={cn(
-        "group flex flex-col gap-0.5 transition-colors hover:text-accent",
+        orientation === "row" ? "flex items-stretch" : "flex flex-col",
         className,
       )}
     >
-      <span className="font-serif text-lg font-medium tracking-tight">
-        {siteConfig.name}
-      </span>
-      <span className="font-mono text-[0.6rem] tracking-[0.25em] uppercase text-ink-muted group-hover:text-accent/70">
-        Portfolio
-      </span>
-    </Link>
+      {mainNavigation.map((item, i) => {
+        const active =
+          item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onNavigate}
+            aria-current={active ? "page" : undefined}
+            className={cn(
+              "group relative flex items-baseline gap-1.5 overflow-hidden transition-colors duration-200",
+              orientation === "row"
+                ? "px-2.5 py-2 xl:px-3"
+                : "border-b border-rule px-1 py-3.5",
+            )}
+          >
+            {/* Ink block wipes in from the bottom on hover. */}
+            <span
+              aria-hidden
+              className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
+            />
+
+            <span
+              className={cn(
+                "relative font-[family-name:var(--font-mono)] text-[0.58rem] transition-colors duration-200 group-hover:text-accent",
+                active ? "text-accent" : "text-ink-faint",
+                orientation === "column" && "text-[0.7rem]",
+              )}
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
+
+            <span
+              className={cn(
+                "relative whitespace-nowrap font-[family-name:var(--font-mono)] tracking-[0.16em] uppercase transition-colors duration-200 group-hover:text-paper",
+                orientation === "row" ? "text-[0.66rem]" : "text-base",
+                active ? "text-ink" : "text-ink-muted",
+              )}
+            >
+              {item.title}
+            </span>
+
+            {/* Standing rule under the current section. */}
+            <span
+              aria-hidden
+              className={cn(
+                "absolute inset-x-2.5 bottom-0 h-[2px] bg-accent transition-transform duration-300",
+                active ? "scale-x-100" : "scale-x-0",
+                orientation === "column" && "inset-x-1",
+              )}
+            />
+          </Link>
+        );
+      })}
+    </nav>
   );
 }

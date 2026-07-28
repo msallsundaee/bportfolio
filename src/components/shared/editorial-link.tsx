@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { ArrowRightIcon, ArrowUpRightIcon } from "@phosphor-icons/react/dist/ssr";
 
-import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 type EditorialLinkProps = {
@@ -11,6 +11,10 @@ type EditorialLinkProps = {
   external?: boolean;
 };
 
+/**
+ * Square-cornered, ruled links. Solid ink for primary, hairline box for
+ * secondary, underlined mono for inline. No radius anywhere on this site.
+ */
 export function EditorialLink({
   href,
   children,
@@ -18,64 +22,53 @@ export function EditorialLink({
   className,
   external,
 }: EditorialLinkProps) {
-  if (variant === "text") {
-    const linkClass = cn(
-      "group inline-flex items-center gap-2 font-mono text-xs tracking-[0.15em] uppercase text-ink transition-colors hover:text-accent",
-      className,
-    );
+  const Icon = external ? ArrowUpRightIcon : ArrowRightIcon;
 
-    if (external) {
-      return (
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={linkClass}
-        >
-          {children}
-          <span
-            aria-hidden
-            className="transition-transform group-hover:translate-x-0.5"
-          >
-            ↗
-          </span>
-        </a>
-      );
-    }
+  const base =
+    "group inline-flex items-center justify-center gap-2 whitespace-nowrap font-[family-name:var(--font-mono)] uppercase transition-colors duration-200";
 
-    return (
-      <Link href={href} className={linkClass}>
-        {children}
-        <span
-          aria-hidden
-          className="transition-transform group-hover:translate-x-0.5"
-        >
-          →
-        </span>
-      </Link>
-    );
-  }
+  const styles =
+    variant === "primary"
+      ? cn(
+          base,
+          "h-12 bg-ink px-6 text-[0.7rem] tracking-[0.16em] text-paper hover:bg-accent active:translate-y-px",
+          className,
+        )
+      : variant === "secondary"
+        ? cn(
+            base,
+            "h-12 border border-ink px-6 text-[0.7rem] tracking-[0.16em] text-ink hover:bg-ink hover:text-paper active:translate-y-px",
+            className,
+          )
+        : cn(
+            base,
+            "border-b border-ink pb-0.5 text-[0.7rem] tracking-[0.16em] text-ink hover:border-accent hover:text-accent",
+            className,
+          );
 
-  const styles = cn(
-    buttonVariants({
-      variant: variant === "primary" ? "default" : "outline",
-      size: "lg",
-    }),
-    "font-mono tracking-[0.12em] uppercase",
-    className,
+  const content = (
+    <>
+      {children}
+      <Icon
+        size={13}
+        weight="bold"
+        aria-hidden
+        className="transition-transform duration-200 group-hover:translate-x-0.5"
+      />
+    </>
   );
 
   if (external) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={styles}>
-        {children}
+        {content}
       </a>
     );
   }
 
   return (
     <Link href={href} className={styles}>
-      {children}
+      {content}
     </Link>
   );
 }

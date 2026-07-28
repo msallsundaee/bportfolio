@@ -8,15 +8,22 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-paper: var(--paper);
+  --color-paper-tint: var(--paper-tint);
   --color-ink: var(--ink);
   --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
   --color-accent: var(--accent);
   --color-accent-muted: var(--accent-muted);
   --color-rule: var(--rule);
-  --font-sans: var(--font-geist-sans);
-  --font-serif: var(--font-serif);
+  --color-rule-strong: var(--rule-strong);
+
+  --font-display: var(--font-display);
+  --font-text: var(--font-text);
   --font-mono: var(--font-mono);
-  --font-heading: var(--font-serif);
+  --font-serif: var(--font-text);
+  --font-sans: var(--font-mono);
+  --font-heading: var(--font-display);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -25,11 +32,6 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
-  --color-chart-5: var(--chart-5);
-  --color-chart-4: var(--chart-4);
-  --color-chart-3: var(--chart-3);
-  --color-chart-2: var(--chart-2);
-  --color-chart-1: var(--chart-1);
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
@@ -45,103 +47,110 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  --radius-3xl: 0rem;
+  --radius-4xl: 0rem;
 }
 
+/*
+ * Newsprint, not cream. A hair of warmth so it reads as stock rather than #fff,
+ * ink that is near-black but never pure, and a single printed red as the only
+ * chromatic event on the page.
+ */
 :root {
-  --background: oklch(0.97 0.008 85);
-  --foreground: oklch(0.2 0.02 55);
-  --paper: oklch(0.97 0.008 85);
-  --ink: oklch(0.2 0.02 55);
-  --ink-muted: oklch(0.48 0.02 55);
-  --accent: oklch(0.38 0.08 30);
-  --accent-muted: oklch(0.55 0.06 35);
-  --rule: oklch(0.82 0.015 75);
-  --card: oklch(0.99 0.005 85);
-  --card-foreground: oklch(0.2 0.02 55);
-  --popover: oklch(0.99 0.005 85);
-  --popover-foreground: oklch(0.2 0.02 55);
-  --primary: oklch(0.2 0.02 55);
-  --primary-foreground: oklch(0.97 0.008 85);
-  --secondary: oklch(0.94 0.01 80);
-  --secondary-foreground: oklch(0.2 0.02 55);
-  --muted: oklch(0.94 0.01 80);
-  --muted-foreground: oklch(0.48 0.02 55);
-  --accent-foreground: oklch(0.97 0.008 85);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.85 0.015 75);
-  --input: oklch(0.85 0.015 75);
-  --ring: oklch(0.55 0.04 40);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
-}
+  --paper: oklch(0.965 0.004 90);
+  --paper-tint: oklch(0.935 0.006 88);
+  --ink: oklch(0.175 0.006 60);
+  --ink-muted: oklch(0.44 0.008 60);
+  --ink-faint: oklch(0.62 0.008 60);
+  --accent: oklch(0.53 0.2 27);
+  --accent-muted: oklch(0.62 0.15 28);
+  --rule: oklch(0.82 0.008 75);
+  --rule-strong: oklch(0.175 0.006 60);
 
-.dark {
-  --background: oklch(0.16 0.015 55);
-  --foreground: oklch(0.93 0.01 85);
-  --paper: oklch(0.16 0.015 55);
-  --ink: oklch(0.93 0.01 85);
-  --ink-muted: oklch(0.65 0.02 70);
-  --accent: oklch(0.72 0.06 55);
-  --accent-muted: oklch(0.55 0.04 50);
-  --rule: oklch(0.28 0.015 55);
-  --card: oklch(0.19 0.015 55);
-  --card-foreground: oklch(0.93 0.01 85);
-  --popover: oklch(0.19 0.015 55);
-  --popover-foreground: oklch(0.93 0.01 85);
-  --primary: oklch(0.93 0.01 85);
-  --primary-foreground: oklch(0.16 0.015 55);
-  --secondary: oklch(0.22 0.015 55);
-  --secondary-foreground: oklch(0.93 0.01 85);
-  --muted: oklch(0.22 0.015 55);
-  --muted-foreground: oklch(0.65 0.02 70);
-  --accent-foreground: oklch(0.16 0.015 55);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.28 0.015 55);
-  --input: oklch(0.28 0.015 55);
-  --ring: oklch(0.55 0.04 50);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper);
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-tint);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-tint);
+  --muted-foreground: var(--ink-muted);
+  --accent-foreground: var(--paper);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: var(--rule);
+  --input: var(--rule);
+  --ring: var(--accent);
+  --radius: 0rem;
+
+  --sidebar: var(--paper);
+  --sidebar-foreground: var(--ink);
+  --sidebar-primary: var(--ink);
+  --sidebar-primary-foreground: var(--paper);
+  --sidebar-accent: var(--paper-tint);
+  --sidebar-accent-foreground: var(--ink);
+  --sidebar-border: var(--rule);
+  --sidebar-ring: var(--accent);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-    @apply bg-paper text-ink font-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-text), Georgia, serif;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
   }
+
+  /* Light only. The publication is printed on paper. */
   html {
     scroll-behavior: smooth;
+    color-scheme: light;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /*
+   * Reveal safety net. Scroll-reveal wrappers are server-rendered at
+   * opacity 0, so content below the fold would stay invisible if the reduced
+   * motion preference is set or if JavaScript never runs. Both cases force
+   * the final state in CSS, which cannot fail.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-root,
+    .reveal-mask > * {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
   }
 }
 
@@ -149,18 +158,140 @@
   .text-balance {
     text-wrap: balance;
   }
-  .drop-cap::first-letter {
-    float: left;
-    font-size: 3.5rem;
-    line-height: 0.85;
-    padding-right: 0.625rem;
-    padding-top: 0.125rem;
-    font-weight: 500;
-    color: var(--accent);
+
+  .text-pretty {
+    text-wrap: pretty;
   }
+
+  /*
+   * The page grid. 12 columns, tight gutters so the columns read as a
+   * newspaper measure rather than a set of widely-spaced cards.
+   */
+  .press-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 1.25rem;
+    row-gap: 1.25rem;
+  }
+
+  @media (min-width: 1024px) {
+    .press-grid {
+      column-gap: 1.75rem;
+    }
+  }
+
+  /* Legacy alias so any not-yet-migrated markup keeps its layout. */
   .editorial-grid {
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    gap: 1.5rem;
+    column-gap: 1.25rem;
+    row-gap: 1.25rem;
+  }
+
+  /*
+   * Vertical hairline in the gutter to the left of a column. This is the
+   * single device that most makes a layout read as newsprint.
+   */
+  .col-rule {
+    position: relative;
+  }
+
+  .col-rule::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -0.875rem;
+    width: 1px;
+    background: var(--rule);
+  }
+
+  /* The same hairline, for columns sitting on a solid ink panel. */
+  .col-rule-invert::before {
+    background: color-mix(in oklch, var(--paper) 28%, transparent);
+  }
+
+  /* Real multi-column running text, the way a printed page sets it. */
+  .measure-2 {
+    columns: 2;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--rule);
+  }
+
+  .measure-3 {
+    columns: 3;
+    column-gap: 2rem;
+    column-rule: 1px solid var(--rule);
+  }
+
+  .measure-2 > p,
+  .measure-3 > p {
+    break-inside: avoid-column;
+    margin-bottom: 1rem;
+  }
+
+  .measure-2 > p:last-child,
+  .measure-3 > p:last-child {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 767px) {
+    .measure-2,
+    .measure-3 {
+      columns: 1;
+      column-rule: none;
+    }
+  }
+
+  /* Escape the container and run to the trim edge. */
+  .bleed {
+    width: 100vw;
+    margin-inline-start: 50%;
+    transform: translateX(-50%);
+    max-width: 100vw;
+  }
+
+  .drop-cap::first-letter {
+    float: left;
+    font-family: var(--font-display), Impact, sans-serif;
+    font-size: 4.25rem;
+    line-height: 0.78;
+    padding-right: 0.5rem;
+    padding-top: 0.35rem;
+    color: var(--accent);
+  }
+
+  /* Printed halftone: desaturates screenshots so they sit in the page. */
+  .halftone {
+    filter: grayscale(1) contrast(1.08);
+    transition: filter 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .group:hover .halftone {
+    filter: grayscale(0) contrast(1);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .halftone {
+      transition: none;
+    }
+  }
+
+  .display-tight {
+    font-family: var(--font-display), Impact, sans-serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.86;
+    text-transform: uppercase;
+  }
+
+  /* Paper grain, fixed and non-interactive so it never repaints on scroll. */
+  .press-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }

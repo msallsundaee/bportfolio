@@ -1,12 +1,28 @@
 import { cn } from "@/lib/utils";
 
+type Tag =
+  | "h1"
+  | "h2"
+  | "h3"
+  | "h4"
+  | "p"
+  | "span"
+  | "div"
+  | "figcaption"
+  | "dt"
+  | "dd";
+
 type TypographyProps = {
   children: React.ReactNode;
   className?: string;
-  as?: "h1" | "h2" | "h3" | "h4" | "p" | "span" | "div";
+  as?: Tag;
 };
 
-export function Display({
+/**
+ * Nameplate scale. Only ever one of these per page, and it is meant to be
+ * uncomfortably large: the size gap between this and Caption is the point.
+ */
+export function Nameplate({
   children,
   className,
   as: Tag = "h1",
@@ -14,7 +30,7 @@ export function Display({
   return (
     <Tag
       className={cn(
-        "font-serif text-5xl leading-[0.95] font-medium tracking-tight text-balance sm:text-6xl md:text-7xl lg:text-8xl",
+        "display-tight text-[clamp(3.2rem,13vw,11rem)]",
         className,
       )}
     >
@@ -23,45 +39,45 @@ export function Display({
   );
 }
 
-export function Heading({
+/** Section and story headlines. */
+export function Headline({
   children,
   className,
   as: Tag = "h2",
 }: TypographyProps) {
   return (
     <Tag
-      className={cn(
-        "font-serif text-3xl leading-tight font-medium tracking-tight text-balance sm:text-4xl md:text-5xl",
-        className,
-      )}
+      className={cn("display-tight text-[clamp(2rem,5.5vw,4.5rem)]", className)}
     >
       {children}
     </Tag>
   );
 }
 
-export function Subheading({
+/** Sub-headlines inside a story. */
+export function Subhead({
   children,
   className,
   as: Tag = "h3",
 }: TypographyProps) {
   return (
     <Tag
-      className={cn(
-        "font-serif text-xl leading-snug font-medium tracking-tight sm:text-2xl",
-        className,
-      )}
+      className={cn("display-tight text-[clamp(1.25rem,2.4vw,1.9rem)]", className)}
     >
       {children}
     </Tag>
   );
 }
 
-export function Lead({ children, className, as: Tag = "p" }: TypographyProps) {
+/**
+ * The standfirst that sits under a headline. Serif, larger than body, and the
+ * only place italic is used at size.
+ */
+export function Deck({ children, className, as: Tag = "p" }: TypographyProps) {
   return (
     <Tag
       className={cn(
-        "text-lg leading-relaxed text-ink-muted sm:text-xl sm:leading-relaxed",
+        "font-[family-name:var(--font-text)] text-lg leading-[1.5] text-ink-muted text-pretty sm:text-xl",
         className,
       )}
     >
@@ -70,23 +86,12 @@ export function Lead({ children, className, as: Tag = "p" }: TypographyProps) {
   );
 }
 
+/** Running text. */
 export function Body({ children, className, as: Tag = "p" }: TypographyProps) {
   return (
-    <Tag className={cn("text-base leading-[1.75] text-ink/90", className)}>
-      {children}
-    </Tag>
-  );
-}
-
-export function Overline({
-  children,
-  className,
-  as: Tag = "span",
-}: TypographyProps) {
-  return (
     <Tag
       className={cn(
-        "font-mono text-[0.65rem] tracking-[0.25em] uppercase text-accent-muted",
+        "font-[family-name:var(--font-text)] text-[1.0625rem] leading-[1.62] text-ink text-pretty",
         className,
       )}
     >
@@ -95,6 +100,24 @@ export function Overline({
   );
 }
 
+/**
+ * Metadata voice: folios, slugs, bylines, captions, stack chips. Mono, small,
+ * wide-tracked. Deliberately tiny to maximise contrast against Nameplate.
+ */
+export function Meta({ children, className, as: Tag = "span" }: TypographyProps) {
+  return (
+    <Tag
+      className={cn(
+        "font-[family-name:var(--font-mono)] text-[0.65rem] tracking-[0.2em] uppercase text-ink-muted",
+        className,
+      )}
+    >
+      {children}
+    </Tag>
+  );
+}
+
+/** Figure captions. Sentence case, not uppercase, so they read as prose. */
 export function Caption({
   children,
   className,
@@ -103,24 +126,7 @@ export function Caption({
   return (
     <Tag
       className={cn(
-        "font-mono text-[0.65rem] leading-relaxed tracking-wide text-ink-muted",
-        className,
-      )}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-export function Label({
-  children,
-  className,
-  as: Tag = "span",
-}: TypographyProps) {
-  return (
-    <Tag
-      className={cn(
-        "font-mono text-xs tracking-[0.15em] uppercase text-ink-muted",
+        "font-[family-name:var(--font-mono)] text-[0.68rem] leading-[1.5] text-ink-faint",
         className,
       )}
     >
