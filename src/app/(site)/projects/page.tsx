@@ -6,7 +6,7 @@ import { ProjectIndex } from "@/features/projects/components/project-index";
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Six projects documented with their verified stack, scope, and contribution.",
+    "Projects documented with their verified stack, scope, and contribution.",
 };
 
 export default function ProjectsPage() {

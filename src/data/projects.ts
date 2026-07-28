@@ -18,7 +18,7 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "A production marketing website for Jojo Potato, a Philippine fast-casual brand. Seven content pages are pre-rendered to static HTML for fast, cheap hosting; only the form handler runs on demand, so the email API key never reaches the browser.",
+      "A marketing site for Jojo Potato, a Filipino fast-casual brand known for their loaded fries. I built the whole thing on my own: every page, the branch locator, the contact and franchise forms, and the deployment. It's live now, running their actual site.",
     solution:
       "Built with Astro in mostly-static output. The menu, flavors, branches, franchising, about, and contact pages all render from a single content source of truth, so prices and branch listings are edited in one file. A single serverless route handles both the contact and franchise forms and sends mail through Resend.",
     techStack: [
@@ -51,7 +51,7 @@ export const projects: Project[] = [
     roleTitle: "Full stack, solo",
     year: "2026",
     summary:
-      "A three-part platform for cable and internet provider Parasat HD: a public marketing site, an online subscription application flow, and a staff admin panel for verifying applications, recording payments, and tracking installations.",
+      "A platform for cable and internet provider Parasat HD, covering three things: their public site, an online form where new subscribers apply and pay, and an admin panel where staff review applications and installations. I built all of it myself, and I'm the one who has to fix it when something breaks.",
     solution:
       "Astro in SSR mode over a self-hosted Postgres database accessed through Drizzle ORM. Staff sign in by magic link via self-hosted Better Auth. Uploaded documents and payment proofs go to private Vercel Blob storage and are read back only through a server-gated proxy route, never a direct client URL. Online payments run through Maya Checkout with a webhook endpoint; cash payments are recorded manually by staff. The whole stack deploys as Docker containers to a single VM, with migrations applied automatically on every push to main.",
     techStack: [
@@ -91,7 +91,7 @@ export const projects: Project[] = [
     roleTitle: "Full stack, solo",
     year: "2026",
     summary:
-      "Swipe through tracks, keep the ones you like, and they are written back to your Spotify library. Spotify is both the sign-in and the catalogue, which keeps the data model small but means the whole thing lives or dies on the OAuth flow.",
+      "Swipe through tracks, keep the ones you like, and they get saved straight to your Spotify library. Spotify handles both the login and the music catalog, so I didn't have to build either. I built this solo, mostly because I wanted to see how far I could get leaning on someone else's platform for the hard parts.",
     solution:
       "A SvelteKit front end paired with a Payload CMS back end running on Next.js, wired together in Docker Compose. Spotify OAuth handles authentication and writes liked tracks back to the user's account.",
     techStack: [
@@ -130,7 +130,7 @@ export const projects: Project[] = [
       "I did the UI/UX and built the front end: the room view, the card, the called-number history, the win-pattern editor, the How to Play flow, and the mobile layout. The awkward part was state. Numbers arrive over a socket, players join partway through, and every client has to end up with the same view of the room without re-fetching everything on each message.",
     year: "2026",
     summary:
-      "A multiplayer bingo platform where a host creates a room, players join by code, and numbers are called live to everyone at once. Built by a team of four as a parallel and distributed computing project.",
+      "A multiplayer bingo game: a host opens a room, players join with a code, and numbers get called out live to everyone at once. Built with three other students for a parallel computing course. My part was UI/UX and the front end.",
     solution:
       "A Next.js front end over a FastAPI back end communicating by WebSocket. Room state is guarded by per-room locks so concurrent joins and number calls stay consistent, and the team measured throughput under load with a k6 test suite covering single- and multi-room scenarios.",
     techStack: [
@@ -168,7 +168,7 @@ export const projects: Project[] = [
       "I designed the interface and built most of the front end: product detail pages, search, category filtering, pagination, and the checkout confirmation step. I went into the Django side where I had to, including a pass over the auth flow, which was firing more queries than it needed to.",
     year: "2025-2026",
     summary:
-      "An online food ordering platform: browse by category, search, cart and wishlist, checkout, order history. Built with another developer, so most of the effort went into keeping the React front end and the Django API agreeing with each other while both kept changing.",
+      "An online food ordering site: browse by category, search, add to a cart or wishlist, check out, track your order. Built with another developer over a long stretch of time. I handled the interface and most of the front end, and worked on the backend when I needed to.",
     solution:
       "A React and Vite front end using TanStack Query for server state and Zustand for client state, talking to a Django REST Framework API. Authentication is JWT-based; product imagery is served from Cloudinary.",
     techStack: [
@@ -205,7 +205,7 @@ export const projects: Project[] = [
     roleTitle: "Full stack, solo",
     year: "2026",
     summary:
-      "A web photo booth: grant camera access, frame a shot, apply a filter, and take either a single photo or a three-frame film strip, all client-side, with nothing to install.",
+      "A photo booth that runs entirely in your browser, nothing to install. Turn on your camera, pick a filter, take a single shot or a three-photo strip. I built this alone, mostly to see how much of a real photo booth I could pull off with nothing but the browser.",
     solution:
       "Camera access through getUserMedia, with filters and strip composition done on a Canvas 2D context and exported with toDataURL. Captures persist locally in IndexedDB so a session gallery survives a reload.",
     techStack: [
@@ -230,6 +230,90 @@ export const projects: Project[] = [
     liveDemo: "https://snapp-booth.vercel.app",
     heroImage: "/projects/snappbooth-cover.png",
     gallery: ["/projects/snappbooth-full.png"],
+  },
+  {
+    slug: "geoexplore",
+    index: 7,
+    title: "GeoExplore",
+    subtitle: "A country information browser built on the REST Countries API",
+    context: "Team project",
+    role: "team",
+    roleTitle: "Frontend developer",
+    contribution:
+      "I was the frontend developer: the search and filter interface, the endpoint query tool, and the dark mode toggle.",
+    year: "2026",
+    summary:
+      "Browse and search countries by name, language, or region, sort the list by population, and query REST Countries API endpoints directly from the interface. Built with a team; I worked on the front end.",
+    solution:
+      "A Next.js app with a component library built on Radix UI and Tailwind CSS, calling the REST Countries API directly from the client. Filtering and sorting run against the fetched country list, and a separate endpoint search panel lets you run a raw query against a chosen REST Countries endpoint and see the result.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS v4", "Radix UI", "Vitest"],
+    keyFeatures: [
+      "Search and filter countries by name, language, and region",
+      "Sort the country list by population",
+      "Direct REST Countries endpoint query tool",
+      "Dark mode",
+    ],
+    liveDemo: "https://geo-explore-eight.vercel.app",
+    heroImage: "/projects/geoexplore-cover.png",
+    gallery: ["/projects/geoexplore-cover.png"],
+  },
+  {
+    slug: "lens",
+    index: 8,
+    title: "LENS",
+    subtitle: "Automated ID scanning system for library entry logging",
+    context: "Team project",
+    role: "team",
+    roleTitle: "Frontend developer",
+    contribution:
+      "I was the frontend developer, building the sign-in flow and the interface staff use to review and export entry records.",
+    year: "2025-2026",
+    summary:
+      "The Library Entry Notation System (LENS) scans student and faculty IDs to record library entries automatically, replacing a manual logbook at USTP-CDO. Staff can review the day's entries and export them from an admin view. Built with a team; I worked on the front end.",
+    solution:
+      "A React and Vite front end using TanStack Query for server state and React Router for navigation, talking to a separate backend that handles the ID scanning and record storage.",
+    techStack: [
+      "React",
+      "TypeScript",
+      "Vite",
+      "TanStack Query",
+      "React Router",
+      "Tailwind CSS",
+      "Radix UI",
+    ],
+    keyFeatures: [
+      "ID scan sign-in for students and faculty",
+      "Daily entry records view for library staff",
+      "Export of entry records",
+    ],
+    liveDemo: "https://im-library-frontend.vercel.app",
+    heroImage: "/projects/lens-cover.png",
+    gallery: ["/projects/lens-cover.png"],
+  },
+  {
+    slug: "triviaw-russianroulette",
+    index: 9,
+    title: "TriviaW / Russian Roulette",
+    subtitle: "A trivia quiz game with a Russian roulette risk mechanic",
+    context: "Team project",
+    role: "team",
+    roleTitle: "Frontend developer",
+    contribution:
+      "I worked on the front end: the game's screens and interface.",
+    year: "2025",
+    summary:
+      "Pick a topic, answer trivia questions, and a wrong answer pulls the trigger. Players can add and edit their own question sets on top of the built-in topics. Built with a team; I worked on the front end.",
+    solution:
+      "A libGDX game targeting desktop, Android, iOS, and web from one Java codebase, with separate screens for topic choice, gameplay, question editing, and win or lose states.",
+    techStack: ["Java", "libGDX"],
+    keyFeatures: [
+      "Topic selection across built-in trivia categories",
+      "Custom question sets, added and edited by the player",
+      "Win and lose screens with animation and music",
+      "Cross-platform: desktop, Android, iOS, and web",
+    ],
+    heroImage: "/projects/triviaw-cover.png",
+    gallery: [],
   },
 ];
 

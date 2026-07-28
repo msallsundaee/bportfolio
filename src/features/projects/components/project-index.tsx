@@ -18,6 +18,11 @@ import { cn } from "@/lib/utils";
  * than a uniform index of tiles.
  */
 
+/**
+ * Renders the screenshot when one exists. When it doesn't (a project with no
+ * public interface to show, or design-only work with no shipped screen), the
+ * plate becomes a plain ruled tile instead of a faked or borrowed image.
+ */
 function Plate({
   project,
   ratio,
@@ -29,6 +34,21 @@ function Plate({
   sizes: string;
   priority?: boolean;
 }) {
+  if (!project.heroImage) {
+    return (
+      <div
+        className={cn(
+          "relative flex w-full items-end border border-rule bg-paper-tint p-6",
+          ratio,
+        )}
+      >
+        <span className="display-tight text-[clamp(1.6rem,3vw,2.4rem)] text-ink-faint">
+          {project.title}
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div
       className={cn(
@@ -143,7 +163,7 @@ export function ProjectIndex() {
   return (
     <>
       <Section aria-label="Projects masthead">
-        <PageContainer className="pt-8 lg:pt-12">
+        <PageContainer className="pt-5 lg:pt-8">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-2.5">
             <Meta className="text-ink">Selected work</Meta>
             <Meta>{projects.length} entries</Meta>

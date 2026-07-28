@@ -7,6 +7,6 @@ export const contactInfo: ContactInfo = {
   // resume intentionally omitted until Bea provides a PDF.
   availability: {
     status: "open",
-    message: "Open to full-time work and freelance projects. Email is the surest way to reach me.",
+    message: "Open to work and projects.",
   },
 };

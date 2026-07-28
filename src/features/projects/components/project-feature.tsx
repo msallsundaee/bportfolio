@@ -168,6 +168,11 @@ function SpreadHead({
  * cap and the apparatus ruled off to the side.
  */
 function SpreadOpening({ project }: { project: Project }) {
+  // Only ever dispatched when the project has a gallery, which guarantees a
+  // hero image; asserted here rather than threading an optional type through
+  // every spread that only renders for projects with real screenshots.
+  const heroImage = project.heroImage as string;
+
   return (
     <>
       <PageContainer>
@@ -178,7 +183,7 @@ function SpreadOpening({ project }: { project: Project }) {
         <div className="bleed border-y border-rule bg-paper-tint">
           <div className="relative aspect-[16/9] max-h-[74vh] w-full">
             <Image
-              src={project.heroImage}
+              src={heroImage}
               alt={`${project.title} interface`}
               fill
               sizes="100vw"
@@ -289,6 +294,9 @@ function SpreadTypographic({ project }: { project: Project }) {
  * lead story on the front page, so the eye resets.
  */
 function SpreadReverse({ project }: { project: Project }) {
+  // Guaranteed by renderSpread: this layout only runs when gallery.length > 0.
+  const heroImage = project.heroImage as string;
+
   return (
     <PageContainer>
       <div className="press-grid items-start gap-y-10">
@@ -324,7 +332,7 @@ function SpreadReverse({ project }: { project: Project }) {
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden border border-rule bg-paper-tint">
               <Image
-                src={project.heroImage}
+                src={heroImage}
                 alt={`${project.title} interface`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -355,6 +363,9 @@ function SpreadReverse({ project }: { project: Project }) {
  * text sets in three real columns underneath. The most print-like of the four.
  */
 function SpreadStacked({ project }: { project: Project }) {
+  // Guaranteed by renderSpread: this layout only runs when gallery.length > 0.
+  const heroImage = project.heroImage as string;
+
   return (
     <PageContainer>
       <SpreadHead project={project} />
@@ -366,7 +377,7 @@ function SpreadStacked({ project }: { project: Project }) {
         >
           <div className="relative aspect-[21/9] w-full overflow-hidden border border-rule bg-paper-tint">
             <Image
-              src={project.heroImage}
+              src={heroImage}
               alt={`${project.title} interface`}
               fill
               sizes="100vw"

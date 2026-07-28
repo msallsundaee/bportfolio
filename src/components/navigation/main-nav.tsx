@@ -13,9 +13,9 @@ type MainNavProps = {
 };
 
 /**
- * The section index, numbered like a contents page. Each item reverses out
- * to solid ink on hover, which is how a printed index marks a selection.
- * The current section keeps a red numeral and a red rule beneath it.
+ * Section index. Sparse and right-aligned, with the current section marked by
+ * a short rule drawn out beside it rather than a filled tab or a pill. No
+ * numbering, no boxes: the spacing carries the structure.
  */
 export function MainNav({
   className,
@@ -28,11 +28,13 @@ export function MainNav({
     <nav
       aria-label="Sections"
       className={cn(
-        orientation === "row" ? "flex items-stretch" : "flex flex-col",
+        orientation === "row"
+          ? "flex items-center gap-7 xl:gap-9"
+          : "flex flex-col",
         className,
       )}
     >
-      {mainNavigation.map((item, i) => {
+      {mainNavigation.map((item) => {
         const active =
           item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
 
@@ -43,45 +45,27 @@ export function MainNav({
             onClick={onNavigate}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "group relative flex items-baseline gap-1.5 overflow-hidden transition-colors duration-200",
+              "group relative inline-flex items-center gap-3 whitespace-nowrap transition-colors duration-200",
               orientation === "row"
-                ? "px-2.5 py-2 xl:px-3"
-                : "border-b border-rule px-1 py-3.5",
+                ? "font-[family-name:var(--font-text)] text-[0.98rem]"
+                : "border-b border-rule py-4 font-[family-name:var(--font-display)] text-2xl",
+              active ? "text-accent" : "text-ink-muted hover:text-ink",
             )}
           >
-            {/* Ink block wipes in from the bottom on hover. */}
-            <span
-              aria-hidden
-              className="absolute inset-0 origin-bottom scale-y-0 bg-ink transition-transform duration-250 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-y-100"
-            />
+            {item.title}
 
-            <span
-              className={cn(
-                "relative font-[family-name:var(--font-text)] text-[0.58rem] transition-colors duration-200 group-hover:text-accent",
-                active ? "text-accent" : "text-ink-faint",
-                orientation === "column" && "text-[0.7rem]",
-              )}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </span>
-
-            <span
-              className={cn(
-                "relative whitespace-nowrap font-[family-name:var(--font-text)] tracking-[0.16em] uppercase transition-colors duration-200 group-hover:text-paper",
-                orientation === "row" ? "text-[0.66rem]" : "text-base",
-                active ? "text-ink" : "text-ink-muted",
-              )}
-            >
-              {item.title}
-            </span>
-
-            {/* Standing rule under the current section. */}
+            {/* The rule that marks the current section, drawn out beside it. */}
             <span
               aria-hidden
               className={cn(
-                "absolute inset-x-2.5 bottom-0 h-[2px] bg-accent transition-transform duration-300",
-                active ? "scale-x-100" : "scale-x-0",
-                orientation === "column" && "inset-x-1",
+                "h-px origin-left bg-accent transition-all duration-300",
+                orientation === "row"
+                  ? active
+                    ? "w-7"
+                    : "w-0 group-hover:w-4 group-hover:bg-ink"
+                  : active
+                    ? "w-10"
+                    : "w-0 group-hover:w-6 group-hover:bg-ink",
               )}
             />
           </Link>

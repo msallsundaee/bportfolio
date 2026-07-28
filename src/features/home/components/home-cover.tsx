@@ -1,144 +1,123 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { DrawRule, Masked, Reveal, Stagger, StaggerItem } from "@/components/animations/reveal";
+import { DrawRule, Masked, Reveal } from "@/components/animations/reveal";
 import { Figure, PageContainer, Rule, Section, Slug } from "@/components/editorial";
 import { EditorialLink } from "@/components/shared/editorial-link";
 import { Body, Caption, Deck, Meta, Nameplate, Subhead } from "@/components/typography";
-import { contactInfo } from "@/data/contact";
 import { getFeaturedProject, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
-import { cn } from "@/lib/utils";
 
 /**
  * FRONT PAGE
  *
- * Five compositions, no two from the same family:
- *   1. Nameplate poster - type at trim scale, dateline band, entry points
- *   2. Lead story       - 7/5 asymmetric split, art left, ruled column right
- *   3. Ledger band      - inverted ink, mono numerals, vertical rules
- *   4. Plate            - full-bleed photograph, caption in the margin
- *   5. Contents index   - ruled rows that reverse out on hover
+ * Four compositions, no two from the same family:
+ *   1. Cover        - portrait overlapping the nameplate, ghost type behind
+ *   2. Lead story   - 7/5 asymmetric split, art left, ruled column right
+ *   3. Plate        - full-bleed photograph, caption in the margin
+ *   4. Contents     - ruled rows that reverse out on hover
  */
 
 /* ---------------------------------------------------------------- 1 */
 
 /**
- * Masthead contact block. Set as one compact ruled row of three columns so
- * the poster still closes above the fold.
+ * The cover.
+ *
+ * The portrait sits in the middle of the measure and the nameplate runs
+ * across it, so the type and the picture occupy the same space instead of
+ * sitting in separate boxes. A ghosted outline word runs underneath the whole
+ * thing. Everything is stacked plainly below the `lg` breakpoint, where
+ * overlapping would only cost legibility.
  */
-function ContactLines() {
-  const lines = [
-    { label: "Email", value: contactInfo.email, href: `mailto:${contactInfo.email}` },
-    contactInfo.linkedin
-      ? { label: "LinkedIn", value: "in/bea-clarise-bacaling", href: contactInfo.linkedin }
-      : null,
-    { label: "GitHub", value: "msallsundaee", href: contactInfo.github },
-  ].filter((x): x is { label: string; value: string; href: string } => Boolean(x));
-
+function Cover() {
   return (
-    // The email is the longest address, so it gets the wider column.
-    <ul className="grid grid-cols-1 gap-x-6 sm:grid-cols-[1.5fr_1fr_1fr]">
-      {lines.map((line, i) => (
-        // On a phone the poster only has room for the two addresses that
-        // matter most; GitHub is one tap away in the section index.
-        <li
-          key={line.label}
-          className={cn("min-w-0", i === 2 && "hidden sm:block")}
-        >
-          <a
-            href={line.href}
-            {...(line.href.startsWith("http")
-              ? { target: "_blank", rel: "noopener noreferrer" }
-              : {})}
-            className="group block border-t border-rule pt-2 pb-1"
-          >
-            <Meta className="block text-ink-faint transition-colors group-hover:text-accent">
-              {line.label}
-            </Meta>
-            <span className="mt-1 block truncate font-[family-name:var(--font-text)] text-[0.9rem] text-ink underline-offset-4 group-hover:underline">
-              {line.value}
-            </span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function NameplatePoster() {
-  return (
-    <Section
-      aria-label="Masthead"
-      className="flex min-h-[calc(100dvh-3.5rem)] flex-col"
-    >
-      <PageContainer className="flex flex-1 flex-col pt-4 pb-5 lg:pt-8 lg:pb-8">
-        {/* Dateline: role, place, edition. One line, hairline-boxed. */}
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-2.5">
+    <Section aria-label="Cover" className="relative overflow-hidden">
+      <PageContainer className="relative pt-5 pb-10 lg:pt-8 lg:pb-20">
+        {/* Dateline */}
+        <div className="relative z-20 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <Meta className="text-ink">{siteConfig.role}</Meta>
-          <Meta className="hidden sm:block">{siteConfig.location}</Meta>
-          <Meta>{siteConfig.edition}</Meta>
+          <Meta className="text-ink-faint">
+            {siteConfig.location} / {siteConfig.edition}
+          </Meta>
         </div>
+        <Rule className="relative z-20 mt-3" />
 
-        <div className="press-grid flex-1 content-center items-center gap-y-5 py-5 sm:gap-y-8 lg:py-8">
-          {/* Type side */}
-          <div className="col-span-12 lg:col-span-7">
-            {/*
-             * The nameplate is bound to viewport height as well as width, so
-             * a short laptop screen does not push the entry points under the
-             * fold the way a pure vw clamp would.
-             */}
-            <Nameplate className="text-ink text-[clamp(2.9rem,min(12vw,13.6vh),9.5rem)]">
+        <div className="relative mt-5 lg:mt-5">
+          {/* Ghost word, sunk behind the picture and clipped to the measure. */}
+          <span
+            aria-hidden
+            className="outline-type pointer-events-none absolute inset-x-0 top-[14%] z-0 hidden text-center text-[13vw] lg:block"
+          >
+            Portfolio
+          </span>
+
+          {/*
+           * The figure is cut out of its background, so she stands directly
+           * on the page. The first line of the nameplate sits behind her
+           * shoulders and the second crosses her body: the face is never
+           * covered, which is the whole point of using a portrait.
+           */}
+          <div className="press-grid relative items-end">
+            <Reveal
+              delay={0.2}
+              className="relative z-10 col-span-8 col-start-3 sm:col-span-6 sm:col-start-4 lg:col-span-4 lg:col-start-5"
+            >
+              <div className="figure-fade relative aspect-[4/5] w-full">
+                <Image
+                  src="/images/portrait-cutout.png"
+                  alt={`Portrait of ${siteConfig.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 66vw, (max-width: 1024px) 50vw, 34vw"
+                  className="object-contain object-bottom"
+                />
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Line one: behind the figure, level with her shoulders. */}
+          <div className="pointer-events-none absolute inset-x-0 top-[46%] z-[5] hidden lg:block">
+            <Nameplate
+              as="div"
+              className="text-ink text-[clamp(2.6rem,11vw,8.5rem)]"
+            >
+              <Masked>Bea Clarise</Masked>
+            </Nameplate>
+          </div>
+
+          {/* Line two: in front of the figure, crossing the body. */}
+          <div className="pointer-events-none absolute inset-x-0 bottom-[6%] z-20 hidden lg:block">
+            <Nameplate
+              as="div"
+              className="text-accent text-[clamp(2.6rem,11vw,8.5rem)] lg:pl-[22vw]"
+            >
+              <Masked delay={0.08}>Bacaling</Masked>
+            </Nameplate>
+          </div>
+
+          {/* Below lg the same words simply stack under the picture. */}
+          <div className="mt-6 lg:hidden">
+            <Nameplate as="div" className="text-ink text-[clamp(2.6rem,11.5vw,9rem)]">
               <Masked>Bea Clarise</Masked>
               <Masked delay={0.08} className="text-accent">
                 Bacaling
               </Masked>
             </Nameplate>
-
-            <Reveal delay={0.2}>
-              <Deck className="mt-5 max-w-[38ch] text-ink">{siteConfig.deck}</Deck>
-            </Reveal>
           </div>
-
-          {/*
-           * Portrait side. A single hairline frame, the way a plate is ruled
-           * off in a catalogue. No colour block behind it: the page keeps its
-           * red for initials and rubrication only.
-           */}
-          <Reveal
-            delay={0.26}
-            className="col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9"
-          >
-            <div className="relative">
-              {/* Height is capped so the poster always closes above the fold. */}
-              <div className="relative aspect-[4/5] max-h-[26vh] w-full overflow-hidden border border-ink bg-paper-tint sm:max-h-[38vh] lg:max-h-[44vh]">
-                <Image
-                  src="/images/portrait.jpg"
-                  alt={`Portrait of ${siteConfig.name}`}
-                  fill
-                  priority
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 66vw, 33vw"
-                  className="object-cover object-top grayscale contrast-[1.04]"
-                />
-              </div>
-            </div>
-            <Caption className="mt-2.5 block">
-              {siteConfig.name}, {siteConfig.location}
-            </Caption>
-          </Reveal>
         </div>
 
-        <DrawRule weight="thick" />
+        {/* Screen-reader heading, since the visible nameplate is split. */}
+        <h1 className="sr-only">{siteConfig.name}</h1>
 
-        {/* Contact and entry points share the baseline of the poster. */}
-        <div className="press-grid mt-6 items-end gap-y-8">
-          <Reveal delay={0.1} className="col-span-12 sm:col-span-7 lg:col-span-7">
-            <ContactLines />
+        {/* Standfirst, entry points, and the folio. */}
+        <div className="press-grid mt-12 items-end gap-y-8 lg:mt-16">
+          <Reveal delay={0.28} className="col-span-12 lg:col-span-5">
+            <Deck className="max-w-[36ch] text-ink">{siteConfig.deck}</Deck>
           </Reveal>
 
           <Reveal
-            delay={0.18}
-            className="col-span-12 flex flex-wrap gap-3 sm:col-span-5 lg:col-span-4 lg:col-start-9 lg:justify-end"
+            delay={0.34}
+            className="col-span-12 flex flex-wrap items-center gap-3 lg:col-span-6 lg:col-start-7 lg:justify-end"
           >
             <EditorialLink href={siteConfig.primaryCta.href} variant="primary">
               {siteConfig.primaryCta.label}
@@ -147,6 +126,10 @@ function NameplatePoster() {
               {siteConfig.secondaryCta.label}
             </EditorialLink>
           </Reveal>
+
+          <div className="col-span-12 lg:col-span-1 lg:col-start-12 lg:text-right">
+            <Meta className="text-ink-faint">01</Meta>
+          </div>
         </div>
       </PageContainer>
     </Section>
@@ -157,6 +140,8 @@ function NameplatePoster() {
 
 function LeadStory() {
   const lead = getFeaturedProject();
+  // The featured project always ships with a real screenshot.
+  const heroImage = lead.heroImage as string;
 
   return (
     <Section aria-label="Lead story" className="border-t border-rule">
@@ -175,10 +160,9 @@ function LeadStory() {
               >
                 <div className="relative aspect-[16/11]">
                   <Image
-                    src={lead.heroImage}
+                    src={heroImage}
                     alt={`${lead.title} home page`}
                     fill
-                    priority
                     sizes="(max-width: 1024px) 100vw, 58vw"
                     className="halftone object-cover object-top"
                   />
@@ -211,7 +195,7 @@ function LeadStory() {
                     <Meta as="dt" className="text-ink-faint">
                       {label}
                     </Meta>
-                    <dd className="text-right font-[family-name:var(--font-text)] text-[0.72rem] text-ink">
+                    <dd className="text-right font-[family-name:var(--font-text)] text-[0.9rem] text-ink">
                       {value}
                     </dd>
                   </div>
@@ -235,55 +219,10 @@ function LeadStory() {
 
 /* ---------------------------------------------------------------- 3 */
 
-/** Figures are derived from the real project data, never invented. */
-function LedgerBand() {
-  const client = projects.filter((p) => p.context.startsWith("Client work")).length;
-  const solo = projects.filter((p) => p.role === "solo").length;
-
-  const entries = [
-    { figure: String(projects.length), label: "Projects listed here" },
-    { figure: String(client), label: "Built for a client" },
-    { figure: String(solo), label: "Built on my own" },
-  ];
-
-  return (
-    <Section aria-label="At a glance" className="bg-ink text-paper">
-      <PageContainer className="py-12 lg:py-16">
-        {/*
-         * A ruled ledger, not three cards. Each cell carries a full-width
-         * hairline across the top so the grid stays legible even though a
-         * single numeral is a narrow glyph. Hierarchy comes from scale.
-         */}
-        <Stagger className="press-grid gap-y-10">
-          {entries.map((entry, i) => (
-            <StaggerItem key={entry.label} className="col-span-12 sm:col-span-4">
-              <div className="h-px w-full bg-paper/25" aria-hidden />
-              <p
-                className={
-                  i === 0
-                    ? "display-tight mt-5 text-[clamp(4.5rem,13vw,10rem)] leading-[0.8] text-paper"
-                    : "display-tight mt-5 text-[clamp(3rem,8vw,6rem)] leading-[0.8] text-paper/80"
-                }
-              >
-                {entry.figure}
-              </p>
-              <p className="mt-4 max-w-[20ch] font-[family-name:var(--font-text)] text-[0.68rem] leading-relaxed tracking-[0.16em] uppercase text-paper/55">
-                {entry.label}
-              </p>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </PageContainer>
-    </Section>
-  );
-}
-
-/* ---------------------------------------------------------------- 4 */
-
-/** A full-bleed plate. Breathing room between the ledger and the index. */
+/** A full-bleed plate, breathing room before the index. */
 function Plate() {
   return (
-    <Section aria-label="Plate" className="bg-ink">
+    <Section aria-label="Plate">
       <div className="relative h-[42vh] min-h-[260px] w-full lg:h-[56vh]">
         <Image
           src="/editorial/marble.jpg"
@@ -294,15 +233,13 @@ function Plate() {
         />
       </div>
       <PageContainer className="py-3">
-        <Caption className="text-paper/50">
-          Marble head. Public domain.
-        </Caption>
+        <Caption>Marble head. Public domain.</Caption>
       </PageContainer>
     </Section>
   );
 }
 
-/* ---------------------------------------------------------------- 5 */
+/* ---------------------------------------------------------------- 4 */
 
 function ContentsIndex() {
   return (
@@ -337,7 +274,7 @@ function ContentsIndex() {
 
                 <span className="col-start-2 mt-2 sm:col-start-3 sm:mt-0 sm:text-right">
                   <Meta className="transition-colors group-hover:text-paper/60">
-                    {project.year}
+                    {project.roleTitle}
                   </Meta>
                 </span>
               </Link>
@@ -361,9 +298,8 @@ function ContentsIndex() {
 export function HomeCover() {
   return (
     <>
-      <NameplatePoster />
+      <Cover />
       <LeadStory />
-      <LedgerBand />
       <Plate />
       <ContentsIndex />
     </>

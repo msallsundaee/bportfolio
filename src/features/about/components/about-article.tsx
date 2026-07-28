@@ -33,7 +33,7 @@ export function AboutArticle() {
     <>
       {/* Standing head */}
       <Section aria-label="Profile masthead">
-        <PageContainer className="pt-8 lg:pt-12">
+        <PageContainer className="pt-5 lg:pt-8">
           <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-2.5">
             <Meta className="text-ink">Profile</Meta>
             <Meta>{siteConfig.location}</Meta>

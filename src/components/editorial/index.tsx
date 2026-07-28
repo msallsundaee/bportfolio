@@ -59,7 +59,11 @@ export function PageContainer({
 }) {
   return (
     <div
-      className={cn("mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10", className)}
+      // xl:pl-24 clears the fixed contact rail running down the left trim.
+      className={cn(
+        "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:pl-24",
+        className,
+      )}
     >
       {children}
     </div>

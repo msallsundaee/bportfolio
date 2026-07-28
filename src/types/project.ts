@@ -21,7 +21,8 @@ export type Project = {
   liveDemo?: string;
   /** Set when the live URL is not currently resolving. */
   liveDemoOffline?: boolean;
-  heroImage: string;
+  /** Omitted when no real screenshot or brand asset exists, so no placeholder is faked. */
+  heroImage?: string;
   gallery: string[];
   featured?: boolean;
   year: string;
