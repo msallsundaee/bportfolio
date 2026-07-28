@@ -1,32 +1,31 @@
 import type { Metadata } from "next";
-import { Anton, JetBrains_Mono, Newsreader } from "next/font/google";
+import { EB_Garamond, Playfair_Display } from "next/font/google";
 
 import { siteConfig } from "@/data/site";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
 
-/** Masthead and display headlines. Condensed, heavy, poster-scale. */
-const anton = Anton({
+/**
+ * Masthead and headlines. A high-contrast Didone in the tradition of engraved
+ * magazine nameplates, not a condensed poster grotesque.
+ */
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  weight: "400",
   variable: "--font-display",
-  display: "swap",
-});
-
-/** Running text. A serif drawn for news reading, not for wedding invitations. */
-const newsreader = Newsreader({
-  subsets: ["latin"],
-  variable: "--font-text",
   display: "swap",
   style: ["normal", "italic"],
 });
 
-/** Folios, slugs, bylines, and every piece of metadata. */
-const jetbrainsMono = JetBrains_Mono({
+/**
+ * Running text, captions, and small caps. A Renaissance old-style face cut
+ * from the Garamond tradition, which is what a printed book actually uses.
+ */
+const garamond = EB_Garamond({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-text",
   display: "swap",
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -45,12 +44,7 @@ export default function RootLayout({
   return (
     <html
       lang={siteConfig.locale}
-      className={cn(
-        "h-full antialiased",
-        anton.variable,
-        newsreader.variable,
-        jetbrainsMono.variable,
-      )}
+      className={cn("h-full antialiased", playfair.variable, garamond.variable)}
     >
       <head>
         {/* Scroll reveals are server-rendered hidden. Without JS they would

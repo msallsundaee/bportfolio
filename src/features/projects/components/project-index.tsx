@@ -51,10 +51,10 @@ function Plate({
 function EntryMeta({ project }: { project: Project }) {
   return (
     <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-      <span className="font-[family-name:var(--font-mono)] text-[0.7rem] text-accent">
+      <span className="font-[family-name:var(--font-text)] text-[0.7rem] text-accent">
         {String(project.index).padStart(2, "0")}
       </span>
-      <Meta className="text-ink-faint">{project.context}</Meta>
+      <Meta className="text-ink">{project.roleTitle}</Meta>
       <Meta className="text-ink-faint">{project.year}</Meta>
     </div>
   );
@@ -84,7 +84,7 @@ function LeadEntry({ project }: { project: Project }) {
               {project.title}
             </h2>
             <Body className="mt-4 text-[1rem]">{project.subtitle}</Body>
-            <span className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-0.5 font-[family-name:var(--font-mono)] text-[0.68rem] tracking-[0.16em] uppercase text-ink transition-colors group-hover:border-accent group-hover:text-accent">
+            <span className="mt-6 inline-flex items-center gap-2 border-b border-ink pb-0.5 font-[family-name:var(--font-text)] text-[0.68rem] tracking-[0.16em] uppercase text-ink transition-colors group-hover:border-accent group-hover:text-accent">
               Read the case
               <ArrowRightIcon size={12} weight="bold" aria-hidden />
             </span>
@@ -155,9 +155,8 @@ export function ProjectIndex() {
             </Headline>
 
             <Deck className="col-span-12 max-w-[50ch] lg:col-span-6 lg:col-start-7">
-              Client work, team builds, and independent experiments. Each entry
-              records its verified stack, its scope, and the share of the work
-              that was mine.
+              Client work, coursework, and things I built to find out how they
+              worked. Each entry lists the stack and what I actually did on it.
             </Deck>
           </div>
         </PageContainer>
@@ -166,11 +165,11 @@ export function ProjectIndex() {
           <div className="bleed">
             <div className="relative h-[26vh] min-h-[180px] w-full lg:h-[32vh]">
               <Image
-                src="/editorial/pressbed.jpg"
-                alt="The bed of a printing press"
+                src="/editorial/forum-engraving.jpg"
+                alt="Engraved view of the Roman Forum, Hieronymus Cock, c. 1550"
                 fill
                 sizes="100vw"
-                className="object-cover grayscale"
+                className="plate object-cover"
               />
             </div>
           </div>

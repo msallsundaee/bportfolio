@@ -37,10 +37,10 @@ export function SiteHeader() {
           className="group flex shrink-0 items-baseline gap-2"
           aria-label="Front page"
         >
-          <span className="font-[family-name:var(--font-mono)] text-[0.68rem] tracking-[0.22em] uppercase text-ink transition-colors group-hover:text-accent">
+          <span className="font-[family-name:var(--font-text)] text-[0.68rem] tracking-[0.22em] uppercase text-ink transition-colors group-hover:text-accent">
             Bacaling
           </span>
-          <span className="hidden font-[family-name:var(--font-mono)] text-[0.58rem] tracking-[0.2em] uppercase text-ink-faint sm:inline">
+          <span className="hidden font-[family-name:var(--font-text)] text-[0.58rem] tracking-[0.2em] uppercase text-ink-faint sm:inline">
             {siteConfig.issue}
           </span>
         </Link>
@@ -58,8 +58,8 @@ export function SiteHeader() {
           />
           <Meta className="text-ink-muted transition-colors group-hover:text-ink">
             {contactInfo.availability.status === "open"
-              ? "Open to work"
-              : "Currently booked"}
+              ? "Available for work"
+              : "Not taking work"}
           </Meta>
         </Link>
 
@@ -98,7 +98,7 @@ export function SiteHeader() {
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
             <a
               href={`mailto:${contactInfo.email}`}
-              className="font-[family-name:var(--font-mono)] text-[0.66rem] tracking-[0.14em] uppercase text-ink underline-offset-4 hover:underline"
+              className="font-[family-name:var(--font-text)] text-[0.66rem] tracking-[0.14em] uppercase text-ink underline-offset-4 hover:underline"
             >
               Email
             </a>
@@ -107,7 +107,7 @@ export function SiteHeader() {
                 href={contactInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-[family-name:var(--font-mono)] text-[0.66rem] tracking-[0.14em] uppercase text-ink underline-offset-4 hover:underline"
+                className="font-[family-name:var(--font-text)] text-[0.66rem] tracking-[0.14em] uppercase text-ink underline-offset-4 hover:underline"
               >
                 LinkedIn
               </a>
@@ -116,7 +116,7 @@ export function SiteHeader() {
               href={contactInfo.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-[family-name:var(--font-mono)] text-[0.66rem] tracking-[0.14em] uppercase text-ink underline-offset-4 hover:underline"
+              className="font-[family-name:var(--font-text)] text-[0.66rem] tracking-[0.14em] uppercase text-ink underline-offset-4 hover:underline"
             >
               GitHub
             </a>

@@ -38,8 +38,7 @@ export function ExperienceTimeline() {
           </Headline>
 
           <Deck className="mt-5 max-w-[48ch]">
-            Professional work and study to date, stated at the scope actually
-            held.
+            Where I have worked, and what I am studying.
           </Deck>
         </PageContainer>
       </Section>
@@ -84,7 +83,7 @@ export function ExperienceTimeline() {
                         key={detail}
                         className="flex gap-4 border-t border-rule py-3 font-[family-name:var(--font-text)] text-[0.98rem] leading-snug text-ink"
                       >
-                        <span className="mt-1 shrink-0 font-[family-name:var(--font-mono)] text-[0.6rem] text-accent">
+                        <span className="mt-1 shrink-0 font-[family-name:var(--font-text)] text-[0.6rem] text-accent">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                         <span>{detail}</span>
@@ -103,16 +102,16 @@ export function ExperienceTimeline() {
         <div className="bleed border-y border-rule">
           <div className="relative h-[34vh] min-h-[220px] w-full lg:h-[46vh]">
             <Image
-              src="/editorial/stair-white.jpg"
-              alt="A concrete staircase in raking light"
+              src="/editorial/colonnade.jpg"
+              alt="Fluted classical columns"
               fill
               sizes="100vw"
-              className="object-cover grayscale"
+              className="plate object-cover"
             />
           </div>
         </div>
         <PageContainer className="mt-2.5">
-          <Caption>Concrete stair. Public domain.</Caption>
+          <Caption>Fluted columns. Public domain.</Caption>
         </PageContainer>
       </Section>
 

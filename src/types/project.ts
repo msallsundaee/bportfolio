@@ -27,6 +27,8 @@ export type Project = {
   year: string;
   context: string;
   role: ProjectRole;
+  /** What Bea actually did on this one, stated plainly. */
+  roleTitle: string;
   /** Honest scope of Bea's contribution on team projects. */
   contribution?: string;
 };

@@ -6,6 +6,8 @@ export type JourneyEntry = {
 
 export type AboutContent = {
   biography: string;
+  /** Sidebar paragraphs about the person rather than the work. */
+  personal?: string[];
   /** Written in Bea's own voice, omitted until she supplies it. */
   philosophy?: string;
   /** Personal, not inferable from code, omitted until she supplies it. */

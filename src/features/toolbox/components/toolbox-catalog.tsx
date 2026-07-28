@@ -32,8 +32,8 @@ export function ToolboxCatalog() {
             </Headline>
 
             <Deck className="col-span-12 max-w-[46ch] lg:col-span-6 lg:col-start-7">
-              Everything listed here has been shipped with, verified against
-              the source of the projects in this issue.
+              Things I have shipped something with. Where a project is named,
+              that is where I used it.
             </Deck>
           </div>
         </PageContainer>
@@ -65,7 +65,7 @@ export function ToolboxCatalog() {
                         {skill.name}
                       </span>
                       {skill.note ? (
-                        <span className="mt-0.5 block font-[family-name:var(--font-mono)] text-[0.62rem] tracking-[0.06em] text-ink-faint">
+                        <span className="mt-0.5 block font-[family-name:var(--font-text)] text-[0.62rem] tracking-[0.06em] text-ink-faint">
                           {skill.note}
                         </span>
                       ) : null}
@@ -82,16 +82,16 @@ export function ToolboxCatalog() {
         <div className="bleed border-y border-rule">
           <div className="relative h-[32vh] min-h-[200px] w-full lg:h-[42vh]">
             <Image
-              src="/editorial/concrete.jpg"
-              alt="The underside of a concrete building"
+              src="/editorial/duomo.jpg"
+              alt="Florence Cathedral and its bell tower, photographed c. 1860"
               fill
               sizes="100vw"
-              className="object-cover grayscale"
+              className="plate object-cover"
             />
           </div>
         </div>
         <PageContainer className="mt-2.5 mb-4">
-          <Caption>ATER Building, Trieste. Public domain.</Caption>
+          <Caption>Florence Cathedral, c. 1860. Public domain.</Caption>
         </PageContainer>
       </Section>
     </>

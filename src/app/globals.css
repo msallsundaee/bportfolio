@@ -19,9 +19,9 @@
 
   --font-display: var(--font-display);
   --font-text: var(--font-text);
-  --font-mono: var(--font-mono);
+  --font-mono: var(--font-text);
   --font-serif: var(--font-text);
-  --font-sans: var(--font-mono);
+  --font-sans: var(--font-text);
   --font-heading: var(--font-display);
 
   --color-sidebar-ring: var(--sidebar-ring);
@@ -58,20 +58,20 @@
 }
 
 /*
- * Newsprint, not cream. A hair of warmth so it reads as stock rather than #fff,
- * ink that is near-black but never pure, and a single printed red as the only
- * chromatic event on the page.
+ * White stock, not newsprint. Pure white page, near-black ink, and a single
+ * rubric red taken from the red initials of a printed Renaissance folio
+ * rather than a poster red.
  */
 :root {
-  --paper: oklch(0.965 0.004 90);
-  --paper-tint: oklch(0.935 0.006 88);
-  --ink: oklch(0.175 0.006 60);
-  --ink-muted: oklch(0.44 0.008 60);
-  --ink-faint: oklch(0.62 0.008 60);
-  --accent: oklch(0.53 0.2 27);
-  --accent-muted: oklch(0.62 0.15 28);
-  --rule: oklch(0.82 0.008 75);
-  --rule-strong: oklch(0.175 0.006 60);
+  --paper: oklch(1 0 0);
+  --paper-tint: oklch(0.968 0.001 90);
+  --ink: oklch(0.16 0.004 60);
+  --ink-muted: oklch(0.43 0.005 60);
+  --ink-faint: oklch(0.6 0.005 60);
+  --accent: oklch(0.42 0.14 27);
+  --accent-muted: oklch(0.52 0.11 27);
+  --rule: oklch(0.85 0.002 75);
+  --rule-strong: oklch(0.16 0.004 60);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -142,7 +142,7 @@
    */
   @media (prefers-reduced-motion: reduce) {
     .reveal-root,
-    .reveal-mask > * {
+    .mask-rise > span {
       opacity: 1 !important;
       transform: none !important;
     }
@@ -252,12 +252,21 @@
 
   .drop-cap::first-letter {
     float: left;
-    font-family: var(--font-display), Impact, sans-serif;
-    font-size: 4.25rem;
-    line-height: 0.78;
-    padding-right: 0.5rem;
-    padding-top: 0.35rem;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 700;
+    font-size: 4.1rem;
+    line-height: 0.8;
+    padding-right: 0.6rem;
+    padding-top: 0.3rem;
     color: var(--accent);
+  }
+
+  /*
+   * Full-bleed plates. Pale marble goes flat when it is simply desaturated,
+   * so the tone is pushed the way a photogravure would be before printing.
+   */
+  .plate {
+    filter: grayscale(1) contrast(1.22) brightness(0.94);
   }
 
   /* Printed halftone: desaturates screenshots so they sit in the page. */
@@ -276,22 +285,61 @@
     }
   }
 
+  /*
+   * Display face. Upper-and-lowercase by default, the way a magazine sets a
+   * headline. Caps are opt-in through .masthead for the nameplate alone.
+   */
   .display-tight {
-    font-family: var(--font-display), Impact, sans-serif;
-    font-weight: 400;
-    letter-spacing: -0.015em;
-    line-height: 0.86;
-    text-transform: uppercase;
+    font-family: var(--font-display), Georgia, serif;
+    font-weight: 700;
+    letter-spacing: -0.018em;
+    line-height: 0.98;
   }
 
-  /* Paper grain, fixed and non-interactive so it never repaints on scroll. */
-  .press-grain {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    pointer-events: none;
-    opacity: 0.035;
-    mix-blend-mode: multiply;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  .masthead {
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 0.92;
   }
+
+  /*
+   * Headline reveal, done in CSS rather than JavaScript. A scroll-triggered
+   * version left lines stranded behind their mask when the observer did not
+   * fire, so the animation now runs on load and can never hide the text.
+   */
+  @keyframes mask-rise {
+    from {
+      transform: translateY(108%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  .mask-rise {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+  }
+
+  .mask-rise > span {
+    display: block;
+    animation: mask-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mask-rise > span {
+      animation: none;
+      transform: none;
+    }
+  }
+
+  /* Classical small caps for slugs, folios, and captions. */
+  .smallcaps {
+    font-family: var(--font-text), Georgia, serif;
+    font-variant-caps: all-small-caps;
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+
 }

@@ -35,7 +35,7 @@ function StackTable({ stack, className }: { stack: string[]; className?: string 
         {stack.map((tech) => (
           <li
             key={tech}
-            className="border border-rule px-2 py-1 font-[family-name:var(--font-mono)] text-[0.65rem] tracking-[0.08em] text-ink-muted"
+            className="border border-rule px-2 py-1 font-[family-name:var(--font-text)] text-[0.65rem] tracking-[0.08em] text-ink-muted"
           >
             {tech}
           </li>
@@ -71,7 +71,7 @@ function FeatureList({
             key={item}
             className="flex gap-3 border-t border-rule py-2.5 font-[family-name:var(--font-text)] text-[0.95rem] leading-snug text-ink"
           >
-            <span className="mt-[3px] shrink-0 font-[family-name:var(--font-mono)] text-[0.6rem] text-accent">
+            <span className="mt-[3px] shrink-0 font-[family-name:var(--font-text)] text-[0.6rem] text-accent">
               {String(i + 1).padStart(2, "0")}
             </span>
             <span>{item}</span>
@@ -137,6 +137,12 @@ function SpreadHead({
         <Meta className="text-ink-faint">
           {project.year} / No. {String(project.index).padStart(2, "0")}
         </Meta>
+      </div>
+
+      {/* The role is the first thing anyone reading a case study wants. */}
+      <div className="mt-3 flex items-baseline gap-3">
+        <span className="h-px w-6 shrink-0 bg-accent" aria-hidden />
+        <Meta className="text-ink">{project.roleTitle}</Meta>
       </div>
 
       {size === "huge" ? (
@@ -452,7 +458,7 @@ export function CaseHead({ project }: { project: Project }) {
       <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-y border-rule py-2.5">
         <Link
           href="/projects"
-          className="group inline-flex items-center gap-2 font-[family-name:var(--font-mono)] text-[0.66rem] tracking-[0.18em] uppercase text-ink-muted transition-colors hover:text-accent"
+          className="group inline-flex items-center gap-2 font-[family-name:var(--font-text)] text-[0.66rem] tracking-[0.18em] uppercase text-ink-muted transition-colors hover:text-accent"
         >
           <ArrowLeftIcon
             size={12}

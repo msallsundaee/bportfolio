@@ -13,7 +13,7 @@ export const experience: Experience[] = [
     organization: "Veent Apps Inc.",
     period: "Jun 2026 - Jul 2026",
     description:
-      "Built and shipped two client web properties end to end, and contributed interface design to three internal products.",
+      "Built two client sites end to end, and did interface design on three internal tools.",
     details: [
       "Developed jojopotato.ph, an Astro marketing site with a Leaflet branch locator and serverless contact and franchise forms",
       "Developed parasat.tv, a subscriber application platform with Maya online payments, magic-link staff authentication, and a verification admin panel",
@@ -28,7 +28,7 @@ export const experience: Experience[] = [
     period: "Present",
     location: "Cagayan de Oro",
     description:
-      "Undergraduate study in computer science, with coursework spanning web development, parallel and distributed computing, and automata theory.",
+      "Computer science coursework: web development, parallel and distributed computing, automata theory. LuckyBingo came out of the parallel computing unit, which is why it is built around locks and load tests rather than features.",
     details: ["Dean's Lister"],
   },
 ];

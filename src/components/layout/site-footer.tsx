@@ -84,7 +84,7 @@ export function SiteFooter() {
             {siteConfig.issue}, {siteConfig.edition}
           </Meta>
           <Meta className="text-paper/50">
-            Set in Anton, Newsreader, and JetBrains Mono
+            Set in Playfair Display and EB Garamond
           </Meta>
         </div>
       </PageContainer>

@@ -57,7 +57,7 @@ export function MainNav({
 
             <span
               className={cn(
-                "relative font-[family-name:var(--font-mono)] text-[0.58rem] transition-colors duration-200 group-hover:text-accent",
+                "relative font-[family-name:var(--font-text)] text-[0.58rem] transition-colors duration-200 group-hover:text-accent",
                 active ? "text-accent" : "text-ink-faint",
                 orientation === "column" && "text-[0.7rem]",
               )}
@@ -67,7 +67,7 @@ export function MainNav({
 
             <span
               className={cn(
-                "relative whitespace-nowrap font-[family-name:var(--font-mono)] tracking-[0.16em] uppercase transition-colors duration-200 group-hover:text-paper",
+                "relative whitespace-nowrap font-[family-name:var(--font-text)] tracking-[0.16em] uppercase transition-colors duration-200 group-hover:text-paper",
                 orientation === "row" ? "text-[0.66rem]" : "text-base",
                 active ? "text-ink" : "text-ink-muted",
               )}

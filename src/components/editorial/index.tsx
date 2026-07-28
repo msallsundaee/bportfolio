@@ -106,7 +106,7 @@ export function Byline({
           <Meta as="dt" className="block text-ink-faint">
             {item.label}
           </Meta>
-          <dd className="mt-1.5 font-[family-name:var(--font-mono)] text-[0.8rem] leading-snug text-ink">
+          <dd className="mt-1.5 font-[family-name:var(--font-text)] text-[0.8rem] leading-snug text-ink">
             {item.value}
           </dd>
         </div>
@@ -174,9 +174,4 @@ export function Figure({
       ) : null}
     </figure>
   );
-}
-
-/** Fixed paper grain. Mounted once in the shell. */
-export function PressGrain() {
-  return <div className="press-grain" aria-hidden />;
 }

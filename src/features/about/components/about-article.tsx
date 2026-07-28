@@ -23,7 +23,7 @@ import { siteConfig } from "@/data/site";
  * sections Bea has not written yet simply do not appear.
  */
 export function AboutArticle() {
-  const { biography, photo, photoCaption, journey, philosophy, interests } =
+  const { biography, personal, photo, photoCaption, journey, philosophy, interests } =
     aboutContent;
 
   const role = experience.find((e) => e.type === "work");
@@ -39,14 +39,14 @@ export function AboutArticle() {
             <Meta>{siteConfig.location}</Meta>
           </div>
 
-          <Headline as="h1" className="mt-8 max-w-[16ch] text-ink">
-            <Masked>Ink and</Masked>
-            <Masked delay={0.08}>Infrastructure</Masked>
+          <Headline as="h1" className="mt-8 max-w-[18ch] text-ink">
+            <Masked>Building it, then</Masked>
+            <Masked delay={0.08}>keeping it working</Masked>
           </Headline>
 
           <Deck className="mt-5 max-w-[54ch]">
-            A computer science undergraduate who spent two months shipping
-            production software for paying clients, then kept building.
+            What I work on, which tools I keep reaching for, and the parts
+            that turned out to be harder than expected.
           </Deck>
 
           <DrawRule className="mt-8" />
@@ -123,18 +123,50 @@ export function AboutArticle() {
         <div className="bleed border-y border-rule">
           <div className="relative h-[38vh] min-h-[240px] w-full lg:h-[52vh]">
             <Image
-              src="/editorial/stair-mono.jpg"
-              alt="A stone staircase, photographed in black and white"
+              src="/editorial/canova.jpg"
+              alt="A marble sculpture in the Louvre"
               fill
               sizes="100vw"
-              className="object-cover grayscale"
+              className="plate object-cover"
             />
           </div>
         </div>
         <PageContainer className="mt-2.5">
-          <Caption>Stone stair. Public domain.</Caption>
+          <Caption>Marble sculpture, the Louvre. Public domain.</Caption>
         </PageContainer>
       </Section>
+
+      {/*
+       * Sidebar. Boxed, indented into the measure, and set a size down from
+       * the article, so it reads as a break rather than a new section.
+       */}
+      {personal && personal.length > 0 ? (
+        <Section aria-label="Elsewhere" className="mt-16 lg:mt-24">
+          <PageContainer>
+            <div className="press-grid">
+              <div className="col-span-12 md:col-span-10 md:col-start-2 lg:col-span-7 lg:col-start-4">
+                <div className="border border-rule bg-paper-tint px-6 py-8 sm:px-10 sm:py-11">
+                  <div className="flex items-baseline gap-3">
+                    <span className="h-px w-6 shrink-0 bg-accent" aria-hidden />
+                    <Meta className="text-ink">Elsewhere</Meta>
+                  </div>
+
+                  <div className="mt-6 space-y-4">
+                    {personal.map((paragraph) => (
+                      <Body
+                        key={paragraph.slice(0, 28)}
+                        className="text-[1.02rem] leading-[1.7]"
+                      >
+                        {paragraph}
+                      </Body>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </PageContainer>
+        </Section>
+      ) : null}
 
       {/* Optional sections, printed only when Bea has written them */}
       {philosophy ? (
@@ -179,7 +211,7 @@ export function AboutArticle() {
                   key={interest}
                   className="flex gap-4 border-t border-rule py-3 font-[family-name:var(--font-text)] text-[1.05rem] text-ink"
                 >
-                  <span className="mt-1 font-[family-name:var(--font-mono)] text-[0.62rem] text-accent">
+                  <span className="mt-1 font-[family-name:var(--font-text)] text-[0.62rem] text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   {interest}
@@ -196,7 +228,7 @@ export function AboutArticle() {
           <DrawRule weight="thick" />
           <div className="press-grid mt-6 items-center gap-y-6">
             <Deck className="col-span-12 max-w-[40ch] lg:col-span-6">
-              The work itself is documented next, entry by entry.
+              The projects are next, with the stack and the scope for each.
             </Deck>
             <div className="col-span-12 flex flex-wrap gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end">
               <EditorialLink href="/projects" variant="primary">

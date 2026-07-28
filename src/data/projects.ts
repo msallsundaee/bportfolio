@@ -14,6 +14,7 @@ export const projects: Project[] = [
     subtitle: "Marketing site for a Filipino flavored-fries brand",
     context: "Client work / Veent Apps Inc.",
     role: "solo",
+    roleTitle: "Full stack, solo",
     year: "2026",
     featured: true,
     summary:
@@ -47,6 +48,7 @@ export const projects: Project[] = [
     subtitle: "Subscriber application platform with online payments",
     context: "Client work / Veent Apps Inc.",
     role: "solo",
+    roleTitle: "Full stack, solo",
     year: "2026",
     summary:
       "A three-part platform for cable and internet provider Parasat HD: a public marketing site, an online subscription application flow, and a staff admin panel for verifying applications, recording payments, and tracking installations.",
@@ -86,9 +88,10 @@ export const projects: Project[] = [
     subtitle: "Swipe-based music discovery on top of Spotify",
     context: "Personal project",
     role: "solo",
+    roleTitle: "Full stack, solo",
     year: "2026",
     summary:
-      "A music discovery app built around a swipe gesture (smash or pass) that saves the tracks you keep straight to your Spotify library. Spotify doubles as both the sign-in method and the catalogue.",
+      "Swipe through tracks, keep the ones you like, and they are written back to your Spotify library. Spotify is both the sign-in and the catalogue, which keeps the data model small but means the whole thing lives or dies on the OAuth flow.",
     solution:
       "A SvelteKit front end paired with a Payload CMS back end running on Next.js, wired together in Docker Compose. Spotify OAuth handles authentication and writes liked tracks back to the user's account.",
     techStack: [
@@ -122,8 +125,9 @@ export const projects: Project[] = [
     subtitle: "Real-time multiplayer bingo over WebSockets",
     context: "Team project / CS-QuadCore, four developers",
     role: "team",
+    roleTitle: "UI/UX and front end",
     contribution:
-      "Led the front end: the room interface, bingo card, called-number history, win-pattern editor, How to Play flow, and the mobile layout. Roughly 32 of 54 front-end commits.",
+      "I did the UI/UX and built the front end: the room view, the card, the called-number history, the win-pattern editor, the How to Play flow, and the mobile layout. The awkward part was state. Numbers arrive over a socket, players join partway through, and every client has to end up with the same view of the room without re-fetching everything on each message.",
     year: "2026",
     summary:
       "A multiplayer bingo platform where a host creates a room, players join by code, and numbers are called live to everyone at once. Built by a team of four as a parallel and distributed computing project.",
@@ -159,11 +163,12 @@ export const projects: Project[] = [
     subtitle: "Food ordering platform with a Django REST backend",
     context: "Team project / two developers",
     role: "team",
+    roleTitle: "UI/UX, front end, some back end",
     contribution:
-      "Roughly 88 of 235 commits across the front end and back end, including product detail pages, search, category filtering, pagination, the payment success flow, and authentication fixes.",
+      "I designed the interface and built most of the front end: product detail pages, search, category filtering, pagination, and the checkout confirmation step. I went into the Django side where I had to, including a pass over the auth flow, which was firing more queries than it needed to.",
     year: "2025-2026",
     summary:
-      "An online food ordering platform: browse a menu by category, search, add to cart or wishlist, check out, and track orders. Built over roughly sixteen months with another developer.",
+      "An online food ordering platform: browse by category, search, cart and wishlist, checkout, order history. Built with another developer, so most of the effort went into keeping the React front end and the Django API agreeing with each other while both kept changing.",
     solution:
       "A React and Vite front end using TanStack Query for server state and Zustand for client state, talking to a Django REST Framework API. Authentication is JWT-based; product imagery is served from Cloudinary.",
     techStack: [
@@ -197,6 +202,7 @@ export const projects: Project[] = [
     subtitle: "A photo booth that runs entirely in the browser",
     context: "Personal project",
     role: "solo",
+    roleTitle: "Full stack, solo",
     year: "2026",
     summary:
       "A web photo booth: grant camera access, frame a shot, apply a filter, and take either a single photo or a three-frame film strip, all client-side, with nothing to install.",

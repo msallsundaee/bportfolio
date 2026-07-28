@@ -88,7 +88,7 @@ function NameplatePoster() {
              * a short laptop screen does not push the entry points under the
              * fold the way a pure vw clamp would.
              */}
-            <Nameplate className="text-ink text-[clamp(2.9rem,min(12vw,15vh),9.5rem)]">
+            <Nameplate className="text-ink text-[clamp(2.9rem,min(12vw,13.6vh),9.5rem)]">
               <Masked>Bea Clarise</Masked>
               <Masked delay={0.08} className="text-accent">
                 Bacaling
@@ -101,19 +101,15 @@ function NameplatePoster() {
           </div>
 
           {/*
-           * Portrait side. A red plate sits behind the frame, offset like a
-           * mis-registered second pass on a press, and the picture crosses
-           * the column rule into the type side.
+           * Portrait side. A single hairline frame, the way a plate is ruled
+           * off in a catalogue. No colour block behind it: the page keeps its
+           * red for initials and rubrication only.
            */}
           <Reveal
             delay={0.26}
             className="col-span-12 sm:col-span-8 sm:col-start-3 lg:col-span-4 lg:col-start-9"
           >
             <div className="relative">
-              <div
-                aria-hidden
-                className="absolute inset-0 translate-x-2 translate-y-2 bg-accent lg:translate-x-3 lg:translate-y-3"
-              />
               {/* Height is capped so the poster always closes above the fold. */}
               <div className="relative aspect-[4/5] max-h-[26vh] w-full overflow-hidden border border-ink bg-paper-tint sm:max-h-[38vh] lg:max-h-[44vh]">
                 <Image
@@ -122,7 +118,7 @@ function NameplatePoster() {
                   fill
                   priority
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 66vw, 33vw"
-                  className="object-cover object-top grayscale contrast-[1.06]"
+                  className="object-cover object-top grayscale contrast-[1.04]"
                 />
               </div>
             </div>
@@ -204,7 +200,7 @@ function LeadStory() {
             <Reveal delay={0.08}>
               <dl className="mt-7">
                 {[
-                  ["Role", lead.role === "solo" ? "Sole developer" : "Team"],
+                  ["Role", lead.roleTitle],
                   ["Year", lead.year],
                   ["Stack", lead.techStack.slice(0, 3).join(", ")],
                 ].map(([label, value]) => (
@@ -215,7 +211,7 @@ function LeadStory() {
                     <Meta as="dt" className="text-ink-faint">
                       {label}
                     </Meta>
-                    <dd className="text-right font-[family-name:var(--font-mono)] text-[0.72rem] text-ink">
+                    <dd className="text-right font-[family-name:var(--font-text)] text-[0.72rem] text-ink">
                       {value}
                     </dd>
                   </div>
@@ -245,9 +241,9 @@ function LedgerBand() {
   const solo = projects.filter((p) => p.role === "solo").length;
 
   const entries = [
-    { figure: String(projects.length), label: "Projects documented" },
-    { figure: String(client), label: "Shipped for paying clients" },
-    { figure: String(solo), label: "Built end to end, solo" },
+    { figure: String(projects.length), label: "Projects listed here" },
+    { figure: String(client), label: "Built for a client" },
+    { figure: String(solo), label: "Built on my own" },
   ];
 
   return (
@@ -271,7 +267,7 @@ function LedgerBand() {
               >
                 {entry.figure}
               </p>
-              <p className="mt-4 max-w-[20ch] font-[family-name:var(--font-mono)] text-[0.68rem] leading-relaxed tracking-[0.16em] uppercase text-paper/55">
+              <p className="mt-4 max-w-[20ch] font-[family-name:var(--font-text)] text-[0.68rem] leading-relaxed tracking-[0.16em] uppercase text-paper/55">
                 {entry.label}
               </p>
             </StaggerItem>
@@ -290,16 +286,16 @@ function Plate() {
     <Section aria-label="Plate" className="bg-ink">
       <div className="relative h-[42vh] min-h-[260px] w-full lg:h-[56vh]">
         <Image
-          src="/editorial/typecase.jpg"
-          alt="A case of assorted wood type"
+          src="/editorial/marble.jpg"
+          alt="A marble head, carved in the classical manner"
           fill
           sizes="100vw"
-          className="object-cover opacity-90 grayscale"
+          className="plate object-cover"
         />
       </div>
       <PageContainer className="py-3">
         <Caption className="text-paper/50">
-          Wood type, assorted. Public domain.
+          Marble head. Public domain.
         </Caption>
       </PageContainer>
     </Section>
@@ -326,7 +322,7 @@ function ContentsIndex() {
                 href={`/projects/${project.slug}`}
                 className="group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 border-b border-rule py-5 transition-colors duration-200 hover:bg-ink sm:grid-cols-[3.5rem_1fr_auto] sm:gap-x-6 sm:px-3"
               >
-                <span className="font-[family-name:var(--font-mono)] text-[0.72rem] text-accent transition-colors group-hover:text-paper">
+                <span className="font-[family-name:var(--font-text)] text-[0.72rem] text-accent transition-colors group-hover:text-paper">
                   {String(project.index).padStart(2, "0")}
                 </span>
 
@@ -351,8 +347,8 @@ function ContentsIndex() {
 
         <Reveal className="mt-10">
           <Caption className="max-w-[54ch]">
-            Every entry is documented with its verified stack, its scope, and
-            the share of the work that was mine.
+            Two were client work. The rest I built to understand something,
+            and kept going because the interesting part showed up late.
           </Caption>
         </Reveal>
       </PageContainer>

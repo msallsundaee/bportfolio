@@ -30,7 +30,7 @@ export function Nameplate({
   return (
     <Tag
       className={cn(
-        "display-tight text-[clamp(3.2rem,13vw,11rem)]",
+        "display-tight masthead text-[clamp(3.2rem,13vw,11rem)]",
         className,
       )}
     >
@@ -108,7 +108,7 @@ export function Meta({ children, className, as: Tag = "span" }: TypographyProps)
   return (
     <Tag
       className={cn(
-        "font-[family-name:var(--font-mono)] text-[0.65rem] tracking-[0.2em] uppercase text-ink-muted",
+        "smallcaps text-[0.82rem] leading-none text-ink-muted",
         className,
       )}
     >
@@ -126,7 +126,7 @@ export function Caption({
   return (
     <Tag
       className={cn(
-        "font-[family-name:var(--font-mono)] text-[0.68rem] leading-[1.5] text-ink-faint",
+        "font-[family-name:var(--font-text)] text-[0.85rem] leading-[1.45] text-ink-faint",
         className,
       )}
     >

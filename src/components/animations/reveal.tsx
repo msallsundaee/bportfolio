@@ -37,23 +37,18 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
 /**
  * Headline reveal: the line rises out from behind a mask, the way a plate
  * lifts off a press. Reserved for display type so it signals hierarchy.
+ *
+ * Deliberately CSS-only. The scroll-triggered version could leave a line
+ * stranded behind its mask whenever the observer failed to fire, which is an
+ * unacceptable failure mode for a headline. This runs on load and degrades to
+ * plain text under reduced motion.
  */
 export function Masked({ children, className, delay = 0 }: RevealProps) {
-  const reduce = useReducedMotion();
-
-  if (reduce) return <span className={cn("block", className)}>{children}</span>;
-
   return (
-    <span className={cn("reveal-mask block overflow-hidden pb-[0.08em]", className)}>
-      <motion.span
-        className="block"
-        initial={{ y: "108%" }}
-        whileInView={{ y: "0%" }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.9, delay, ease: EASE }}
-      >
+    <span className={cn("mask-rise", className)}>
+      <span style={delay ? { animationDelay: `${delay}s` } : undefined}>
         {children}
-      </motion.span>
+      </span>
     </span>
   );
 }

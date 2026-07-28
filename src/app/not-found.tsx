@@ -12,7 +12,7 @@ export default function NotFound() {
           <Nameplate className="mt-4 text-ink">404</Nameplate>
           <Rule weight="thick" className="mt-6" />
           <Deck className="mt-6 max-w-[42ch]">
-            This page is not part of the present edition.
+            There is nothing at this URL.
           </Deck>
           <div className="mt-8">
             <EditorialLink href="/" variant="primary">

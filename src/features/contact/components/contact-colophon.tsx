@@ -108,16 +108,16 @@ export function ContactColophon() {
         <div className="bleed border-y border-rule">
           <div className="relative h-[34vh] min-h-[220px] w-full lg:h-[46vh]">
             <Image
-              src="/editorial/steps.jpg"
-              alt="Concrete steps outside a building"
+              src="/editorial/louvre.jpg"
+              alt="The south facade of the Richelieu Wing at the Louvre, Paris"
               fill
               sizes="100vw"
-              className="object-cover grayscale"
+              className="plate object-cover"
             />
           </div>
         </div>
         <PageContainer className="mt-2.5">
-          <Caption>Exterior steps. Public domain.</Caption>
+          <Caption>The Louvre, Paris. Public domain.</Caption>
         </PageContainer>
       </Section>
 
@@ -131,8 +131,8 @@ export function ContactColophon() {
             <div className="col-span-12 sm:col-span-6 lg:col-span-3">
               <Meta className="block text-ink-faint">Typefaces</Meta>
               <p className="mt-2 font-[family-name:var(--font-text)] text-[0.95rem] leading-relaxed text-ink">
-                Anton for display, Newsreader for text, JetBrains Mono for
-                metadata.
+                Playfair Display for headlines, EB Garamond for text and small
+                capitals.
               </p>
             </div>
 
@@ -152,7 +152,7 @@ export function ContactColophon() {
                       href={credit.source}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="font-[family-name:var(--font-mono)] text-[0.68rem] text-ink-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
+                      className="font-[family-name:var(--font-text)] text-[0.68rem] text-ink-muted underline-offset-4 transition-colors hover:text-accent hover:underline"
                     >
                       {credit.caption}, {credit.provider}
                     </a>

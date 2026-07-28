@@ -25,7 +25,7 @@ export function EditorialLink({
   const Icon = external ? ArrowUpRightIcon : ArrowRightIcon;
 
   const base =
-    "group inline-flex items-center justify-center gap-2 whitespace-nowrap font-[family-name:var(--font-mono)] uppercase transition-colors duration-200";
+    "group inline-flex items-center justify-center gap-2 whitespace-nowrap font-[family-name:var(--font-text)] uppercase transition-colors duration-200";
 
   const styles =
     variant === "primary"
