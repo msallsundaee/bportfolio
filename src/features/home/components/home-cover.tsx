@@ -5,6 +5,7 @@ import { DrawRule, Masked, Reveal } from "@/components/animations/reveal";
 import { Figure, PageContainer, Rule, Section, Slug } from "@/components/editorial";
 import { EditorialLink } from "@/components/shared/editorial-link";
 import { Body, Caption, Deck, Meta, Nameplate, Subhead } from "@/components/typography";
+import { homeContent } from "@/data/home";
 import { getFeaturedProject, projects } from "@/data/projects";
 import { siteConfig } from "@/data/site";
 
@@ -35,7 +36,7 @@ function Cover() {
       <PageContainer className="relative pt-5 pb-10 lg:pt-8 lg:pb-20">
         {/* Dateline */}
         <div className="relative z-20 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-          <Meta className="text-ink">{siteConfig.role}</Meta>
+          <Meta className="text-ink">Full Stack Web Developer</Meta>
           <Meta className="text-ink-faint">
             {siteConfig.location} / {siteConfig.edition}
           </Meta>
@@ -111,19 +112,19 @@ function Cover() {
 
         {/* Standfirst, entry points, and the folio. */}
         <div className="press-grid mt-12 items-end gap-y-8 lg:mt-16">
-          <Reveal delay={0.28} className="col-span-12 lg:col-span-5">
-            <Deck className="max-w-[36ch] text-ink">{siteConfig.deck}</Deck>
+          <Reveal delay={0.28} className="col-span-12 lg:col-span-8">
+            <Deck className="max-w-[62ch] text-ink">{homeContent.deck}</Deck>
           </Reveal>
 
           <Reveal
             delay={0.34}
-            className="col-span-12 flex flex-wrap items-center gap-3 lg:col-span-6 lg:col-start-7 lg:justify-end"
+            className="col-span-12 flex flex-wrap items-center gap-3 lg:col-span-4 lg:col-start-9 lg:justify-end"
           >
-            <EditorialLink href={siteConfig.primaryCta.href} variant="primary">
-              {siteConfig.primaryCta.label}
+            <EditorialLink href={homeContent.primaryCta.href} variant="primary">
+              {homeContent.primaryCta.label}
             </EditorialLink>
-            <EditorialLink href={siteConfig.secondaryCta.href} variant="secondary">
-              {siteConfig.secondaryCta.label}
+            <EditorialLink href={homeContent.secondaryCta.href} variant="secondary">
+              {homeContent.secondaryCta.label}
             </EditorialLink>
           </Reveal>
 
@@ -246,7 +247,7 @@ function ContentsIndex() {
     <Section aria-label="Contents">
       <PageContainer className="py-14 lg:py-24">
         <div className="flex items-baseline justify-between gap-6">
-          <Subhead className="text-ink">In This Issue</Subhead>
+          <Subhead className="text-ink">In This Issue (Projects)</Subhead>
           <Meta className="hidden sm:block">{projects.length} entries</Meta>
         </div>
 
@@ -284,8 +285,7 @@ function ContentsIndex() {
 
         <Reveal className="mt-10">
           <Caption className="max-w-[54ch]">
-            Two were client work. The rest I built to understand something,
-            and kept going because the interesting part showed up late.
+            A collection of client work and personal projects, each built to solve a different problem and explore new ideas in design and development.
           </Caption>
         </Reveal>
       </PageContainer>

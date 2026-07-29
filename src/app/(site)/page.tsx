@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: siteConfig.name,
-  description: siteConfig.introduction,
+  description: siteConfig.description,
 };
 
 export default function HomePage() {

@@ -6,16 +6,21 @@ import type { AboutContent } from "@/types/about";
  * them herself.
  */
 export const aboutContent: AboutContent = {
-  biography:
-    "I like this work more than is probably reasonable. I am a full stack developer in the Philippines, finishing a computer science degree at the University of Science and Technology of Southern Philippines, and I still get a small kick out of watching something I built hold up under real use. At Veent Apps I shipped two live properties: jojopotato.ph, and parasat.tv, which takes applications, documents, and payments from actual subscribers. Knowing there are real people on the other end of that form is the part I like most.",
+  biography: `Every product has its own story, and I enjoy discovering the best way to tell it through the web. It begins as an idea, but turning that idea into something people can interact with takes curiosity, iteration, and a willingness to rethink decisions along the way. I enjoy that process just as much as the finished product.
+
+  I don't see websites as collections of pages or components. I see them as experiences with their own goals, audience, and identity. That's why I enjoy working across both design and development, shaping interfaces that feel intuitive while building the systems that quietly support them behind the scenes. Every decision, whether visual or technical, contributes to how people experience a product.
+
+  I'm especially interested in creating products that feel thoughtful rather than complicated. Clean interfaces, maintainable code, and small details that improve the overall experience are the things I find myself returning to. Technology changes quickly, but building with intention, curiosity, and empathy has become the part of the process I value most.`,
+
+  introduction:
+    "Whether I'm working independently or as part of a team, I enjoy understanding the whole picture before focusing on the details. I don't have a favourite part of the stack because I like seeing how each piece contributes to the final experience. Some days I'm thinking about APIs and databases, other days I'm refining layouts and interactions. What matters most to me is creating products that feel intuitive, reliable, and thoughtfully built from end to end.",
 
   /** The sidebar. Set narrow, boxed, and read as a break in the article. */
-  personal: [
-    "I read a lot, mostly fiction. Romance when I want something that moves quickly, manga when I want to see how a page is paced. Music runs almost constantly while I work, and I have never been loyal to a genre; if a song is good I will play it until I have worn it out, then go looking for the next one.",
-    "Films and anime are the ones I sit with longest. I care less about what happens than about how a scene is put together: where the camera sits, how long a shot is held, what the story decides not to explain. That turns out to be useful. Most of what I understand about pacing, and about knowing when to leave something out, came from people working in a completely different medium.",
-    "The rest of it goes to the people around me. Friends, family, long afternoons that leave no trace in a commit history. I need those. They are what keeps the work from becoming the only thing I have to talk about.",
-  ],
+personal: [
+  "A lot of my inspiration comes from the things I enjoy outside of development. I love reading and music is part of almost every day. I don't really stick to one genre—if a song resonates with me, I'll keep it on repeat. I also enjoy watching films and anime, especially for their storytelling and cinematography. They often give me new ideas about creativity, pacing, and design.",
+  "When I'm away from my desk, I enjoy spending time with friends and family. Stepping away from work helps me recharge, see things from a different perspective, and come back with fresh ideas for whatever I'm building next.",
+],
 
-  photo: "/images/portrait.jpg",
-  photoCaption: "Bea Clarise Bacaling",
+photo: "/images/portrait.jpg",
+photoCaption: "Bea Clarise Bacaling",
 };

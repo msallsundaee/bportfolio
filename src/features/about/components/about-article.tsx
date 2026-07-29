@@ -23,7 +23,7 @@ import { siteConfig } from "@/data/site";
  * sections Bea has not written yet simply do not appear.
  */
 export function AboutArticle() {
-  const { biography, personal, photo, photoCaption, journey, philosophy, interests } =
+  const { biography, introduction, personal, photo, photoCaption, journey, philosophy, interests } =
     aboutContent;
 
   const role = experience.find((e) => e.type === "work");
@@ -40,13 +40,11 @@ export function AboutArticle() {
           </div>
 
           <Headline as="h1" className="mt-8 max-w-[18ch] text-ink">
-            <Masked>Building it, then</Masked>
-            <Masked delay={0.08}>keeping it working</Masked>
+            <Masked>On Building Things</Masked>
           </Headline>
 
           <Deck className="mt-5 max-w-[54ch]">
-            What I work on, which tools I keep reaching for, and the parts
-            that turned out to be harder than expected.
+            How I think, build, iterate, and continue learning.
           </Deck>
 
           <DrawRule className="mt-8" />
@@ -90,7 +88,7 @@ export function AboutArticle() {
               </Body>
 
               <Body className="mt-6 text-[1.05rem] leading-[1.7]">
-                {siteConfig.introduction}
+                {introduction}
               </Body>
 
               {/* Facts run under the prose so both columns land together. */}
@@ -232,7 +230,7 @@ export function AboutArticle() {
             </Deck>
             <div className="col-span-12 flex flex-wrap gap-3 lg:col-span-5 lg:col-start-8 lg:justify-end">
               <EditorialLink href="/projects" variant="primary">
-                Selected Work
+                See Projects
               </EditorialLink>
               <EditorialLink href={`mailto:${contactInfo.email}`} variant="secondary">
                 Get in touch
