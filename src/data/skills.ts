@@ -14,7 +14,7 @@ export const skills: Skill[] = [
 
   { name: "React", category: "Frontend", note: "GitCook, LuckyBingo" },
   { name: "Next.js", category: "Frontend", note: "LuckyBingo, SnappBooth" },
-  { name: "Astro", category: "Frontend", note: "Jojo Potato, Parasat HD" },
+  { name: "Astro", category: "Frontend", note: "Jojo Potato" },
   { name: "SvelteKit", category: "Frontend", note: "HearMeOut" },
   { name: "Tailwind CSS", category: "Frontend" },
   { name: "TanStack Query", category: "Frontend" },

@@ -82,19 +82,6 @@ function FeatureList({
   );
 }
 
-/** Bea's honest scope on team projects. Reversed out so it cannot be missed. */
-function Contribution({ project }: { project: Project }) {
-  if (!project.contribution) return null;
-
-  return (
-    <div className="bg-ink p-6 text-paper lg:p-7">
-      <Meta className="block text-paper/50">My contribution</Meta>
-      <p className="mt-3 font-[family-name:var(--font-text)] text-[1rem] leading-[1.6] text-paper">
-        {project.contribution}
-      </p>
-    </div>
-  );
-}
 
 function ProjectLinks({ project }: { project: Project }) {
   return (
@@ -229,11 +216,6 @@ function SpreadOpening({ project }: { project: Project }) {
           <Reveal className="col-span-12 lg:col-span-7">
             <FeatureList items={project.keyFeatures} columns={2} />
           </Reveal>
-          {project.contribution ? (
-            <Reveal delay={0.06} className="col-span-12 lg:col-span-4 lg:col-start-9">
-              <Contribution project={project} />
-            </Reveal>
-          ) : null}
         </div>
       </PageContainer>
     </>
@@ -278,12 +260,6 @@ function SpreadTypographic({ project }: { project: Project }) {
       <Reveal className="mt-12">
         <StackTable stack={project.techStack} />
       </Reveal>
-
-      {project.contribution ? (
-        <Reveal className="mt-12">
-          <Contribution project={project} />
-        </Reveal>
-      ) : null}
     </PageContainer>
   );
 }
@@ -347,11 +323,6 @@ function SpreadReverse({ project }: { project: Project }) {
         <Reveal className="col-span-12 lg:col-span-7">
           <FeatureList items={project.keyFeatures} columns={2} />
         </Reveal>
-        {project.contribution ? (
-          <Reveal delay={0.06} className="col-span-12 lg:col-span-4 lg:col-start-9">
-            <Contribution project={project} />
-          </Reveal>
-        ) : null}
       </div>
     </PageContainer>
   );
@@ -409,11 +380,6 @@ function SpreadStacked({ project }: { project: Project }) {
           <Reveal>
             <StackTable stack={project.techStack} />
           </Reveal>
-          {project.contribution ? (
-            <Reveal delay={0.06} className="mt-8">
-              <Contribution project={project} />
-            </Reveal>
-          ) : null}
           <Reveal delay={0.1}>
             <div className="mt-8">
               <ProjectLinks project={project} />
