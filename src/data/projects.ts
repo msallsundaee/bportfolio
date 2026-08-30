@@ -286,31 +286,6 @@ export const projects: Project[] = [
     heroImage: "/projects/lens-cover.png",
     gallery: ["/projects/lens-cover.png"],
   },
-  {
-    slug: "triviaw-russianroulette",
-    index: 9,
-    title: "TriviaW / Russian Roulette",
-    subtitle: "A trivia quiz game with a Russian roulette risk mechanic",
-    context: "Team project",
-    role: "team",
-    roleTitle: "Frontend developer",
-    contribution:
-      "I worked on the front end: the game's screens and interface.",
-    year: "2025",
-    summary:
-      "Pick a topic, answer trivia questions, and a wrong answer pulls the trigger. Players can add and edit their own question sets on top of the built-in topics. Built with a team; I worked on the front end.",
-    solution:
-      "A libGDX game targeting desktop, Android, iOS, and web from one Java codebase, with separate screens for topic choice, gameplay, question editing, and win or lose states.",
-    techStack: ["Java", "libGDX"],
-    keyFeatures: [
-      "Topic selection across built-in trivia categories",
-      "Custom question sets, added and edited by the player",
-      "Win and lose screens with animation and music",
-      "Cross-platform: desktop, Android, iOS, and web",
-    ],
-    heroImage: "/projects/triviaw-cover.png",
-    gallery: [],
-  },
 ];
 
 export function getFeaturedProject(): Project {
