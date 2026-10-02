@@ -18,9 +18,11 @@ export const projects: Project[] = [
     year: "2026",
     featured: true,
     summary:
-      "A marketing site for Jojo Potato, a Filipino fast-casual brand known for their loaded fries. I built the whole thing on my own: every page, the branch locator, the contact and franchise forms, and the deployment. It's live now, running their actual site.",
+      "A fast-casual Filipino brand known for flavored fries, featuring multiple physical branches across Mindanao. The marketing website serves to showcase their menu, highlight seasonal flavors, and support regional franchise growth.",
+    contribution:
+      "Built the entire site from design to production: implemented the responsive Astro layout, integrated an interactive Leaflet branch locator, and built a serverless form handler for customer and franchise inquiries.",
     solution:
-      "Built with Astro in mostly-static output. The menu, flavors, branches, franchising, about, and contact pages all render from a single content source of truth, so prices and branch listings are edited in one file. A single serverless route handles both the contact and franchise forms and sends mail through Resend.",
+      "Structured as a content-driven Astro site where menus, pricing, and branch locations are managed in a single data source. Form submissions are processed by an isolated serverless API route communicating with Resend, ensuring API credentials remain securely off the client.",
     techStack: [
       "Astro",
       "TypeScript",
@@ -30,11 +32,11 @@ export const projects: Project[] = [
       "Vercel",
     ],
     keyFeatures: [
-      "Seven pre-rendered content pages with a single shared layout",
-      "Content-driven architecture: menu, flavors, and branches edited from one data file",
-      "Interactive branch locator built on Leaflet",
-      "Contact and franchise enquiry forms handled by one serverless route",
-      "Server-side email via Resend, keeping the API key off the client",
+      "Seven pre-rendered content pages with a shared editorial layout",
+      "Centralized content architecture for updating branches and menu pricing",
+      "Interactive branch locator built on Leaflet with custom map markers",
+      "Serverless contact and franchise inquiry processing",
+      "Server-side email dispatch via Resend",
     ],
     github: "https://github.com/msallsundaee/Jojo-Potato",
     liveDemo: "https://jojopotato.ph",
@@ -42,8 +44,48 @@ export const projects: Project[] = [
     gallery: ["/projects/jojo-potato-full.png"],
   },
   {
-    slug: "f1-collection",
+    slug: "parasat-hd",
     index: 2,
+    title: "Parasat HD",
+    subtitle: "Subscriber application platform with online payments",
+    context: "Client work / Veent Apps Inc.",
+    role: "solo",
+    roleTitle: "Full stack, solo",
+    year: "2026",
+    summary:
+      "A subscriber onboarding and payment platform for Parasat HD, a regional cable TV and fiber internet provider in the Philippines.",
+    contribution:
+      "Developed the platform end-to-end: created the public subscription application flow, integrated Maya digital checkout with automated webhook verification, and built the staff admin portal for reviewing applications and managing installations.",
+    solution:
+      "Architected with Astro in SSR mode over PostgreSQL using Drizzle ORM. Staff authenticate via self-hosted Better Auth with passwordless magic links. Customer documents and proof of payment are stored in private Vercel Blob storage and accessed exclusively through server-gated proxy routes. Deployed as Docker containers with automated schema migrations on push.",
+    techStack: [
+      "Astro (SSR)",
+      "TypeScript",
+      "PostgreSQL",
+      "Drizzle ORM",
+      "Better Auth",
+      "Maya Checkout",
+      "Vercel Blob",
+      "Resend",
+      "Docker",
+      "GitHub Actions",
+      "Zod",
+    ],
+    keyFeatures: [
+      "Multi-step online subscription flow with document upload and referral tracking",
+      "Maya Checkout integration with signed, expiring payment links and IP-allowlisted webhooks",
+      "Internal staff back-office for application verification and installation scheduling",
+      "Passwordless magic-link authentication with no third-party cloud dashboard",
+      "Postgres triggers and procedures for application numbering and payment gating",
+      "Automated Docker deployment pipeline with pre-restart migrations",
+    ],
+    liveDemo: "https://parasat.tv",
+    heroImage: "/brand/parasat-logo.jpg",
+    gallery: [],
+  },
+  {
+    slug: "f1-collection",
+    index: 3,
     title: "F1 Collection",
     subtitle: "A scroll-driven digital exhibition of Formula One cars",
     context: "Personal project",
@@ -51,9 +93,11 @@ export const projects: Project[] = [
     roleTitle: "Full stack, solo",
     year: "2026",
     summary:
-      "An immersive exhibition told through scroll, not pages. Chapter One is Ferrari: ten chapters, each a distinct scene, that walk the car nose to diffuser the way a visitor would walk around it in a museum. Built and designed solo, down to the chapter-by-chapter creative direction.",
+      "A digital exhibition that explores Formula One cars through scroll-driven scenes, guiding visitors through aerodynamic components from nose to diffuser.",
+    contribution:
+      "Handled the concept, design, and full frontend engineering: programmed custom GSAP ScrollTrigger timelines, configured Lenis smooth-scroll physics, integrated 3D scenes, and crafted accessible static still-frame fallbacks for reduced-motion preferences.",
     solution:
-      "A Next.js site where every chapter is a scroll-pinned scene built with GSAP and ScrollTrigger, with Lenis handling smooth scroll on its own ticker so the two never fight over a frame. Each chapter has a prefers-reduced-motion branch that resolves to a composed still frame, so the piece has to hold up as ten still photographs, not just as an animation.",
+      "A Next.js application where each chapter represents a scroll-pinned scene driven by GSAP and ScrollTrigger, synchronized with Lenis on a unified requestAnimationFrame ticker to prevent frame tearing. 3D elements are rendered with Three.js and React Three Fiber.",
     techStack: [
       "Next.js",
       "React",
@@ -66,11 +110,11 @@ export const projects: Project[] = [
       "Three.js",
     ],
     keyFeatures: [
-      "Ten scroll-pinned chapters, no layout repeated twice",
-      "Custom easing and scrub tokens shared across every chapter",
-      "A still-frame fallback for every chapter under reduced motion",
-      "Per-team display typefaces for upcoming chapters (Mercedes, McLaren, Red Bull)",
-      "Fully custom not-found, error, and loading states in the exhibition's own voice",
+      "Ten scroll-pinned exhibition chapters, each with a distinct layout",
+      "Scrubbed timeline animations synchronized with Lenis smooth scroll",
+      "Composed still-frame fallbacks under prefers-reduced-motion",
+      "Interactive 3D vehicle exploration",
+      "Thematic loading, error, and chapter navigation states",
     ],
     github: "https://github.com/msallsundaee/f1-collection",
     liveDemo: "https://f1-collection.vercel.app",
@@ -79,7 +123,7 @@ export const projects: Project[] = [
   },
   {
     slug: "hearmeout",
-    index: 3,
+    index: 4,
     title: "HearMeOut",
     subtitle: "Swipe-based music discovery on top of Spotify",
     context: "Personal project",
@@ -87,9 +131,11 @@ export const projects: Project[] = [
     roleTitle: "Full stack, solo",
     year: "2026",
     summary:
-      "Swipe through tracks, keep the ones you like, and they get saved straight to your Spotify library. Spotify handles both the login and the music catalog, so I didn't have to build either. I built this solo, mostly because I wanted to see how far I could get leaning on someone else's platform for the hard parts.",
+      "A music discovery web app built around quick audio sampling, enabling users to preview songs and instantly save tracks they enjoy to their personal music library.",
+    contribution:
+      "Designed and built the full application: implemented the touch swipe-card interaction in SvelteKit, integrated Spotify OAuth authentication, and connected backend synchronization to save liked songs directly to the user's Spotify account.",
     solution:
-      "A SvelteKit front end paired with a Payload CMS back end running on Next.js, wired together in Docker Compose. Spotify OAuth handles authentication and writes liked tracks back to the user's account.",
+      "A Svelte 5 and SvelteKit frontend communicating with a Next.js and Payload CMS backend orchestrated via Docker Compose. Spotify OAuth handles user sign-in and writes saved tracks directly back to Spotify's API without requiring local media storage.",
     techStack: [
       "SvelteKit",
       "Svelte 5",
@@ -103,11 +149,11 @@ export const projects: Project[] = [
       "Playwright",
     ],
     keyFeatures: [
-      "Swipe-driven track discovery",
-      "Spotify OAuth sign-in",
-      "Liked tracks saved back to the user's Spotify library",
-      "Category browsing and a saved-tracks view",
-      "Integration and end-to-end test setup with Vitest and Playwright",
+      "Gesture-driven swipe cards for rapid track discovery",
+      "Spotify OAuth authentication and playlist synchronization",
+      "Category browsing and saved-tracks library view",
+      "Integration and end-to-end test suite using Vitest and Playwright",
+      "Docker Compose environment orchestrating frontend and CMS",
     ],
     github: "https://github.com/msallsundaee/HearMeOut",
     liveDemo: "https://hearme-out.vercel.app",
@@ -116,19 +162,19 @@ export const projects: Project[] = [
   },
   {
     slug: "luckybingo",
-    index: 4,
+    index: 5,
     title: "LuckyBingo",
     subtitle: "Real-time multiplayer bingo over WebSockets",
     context: "Team project / CS-QuadCore, four developers",
     role: "team",
     roleTitle: "UI/UX and front end",
     contribution:
-      "I did the UI/UX and built the front end: the room view, the card, the called-number history, the win-pattern editor, the How to Play flow, and the mobile layout. The awkward part was state. Numbers arrive over a socket, players join partway through, and every client has to end up with the same view of the room without re-fetching everything on each message.",
+      "Led the UI/UX design and built the front end: created the game room, interactive bingo card, live ball-draw tracker, custom win-pattern builder, and mobile layout. Implemented client-side WebSocket state management to keep all players synchronized without re-fetching on each event.",
     year: "2026",
     summary:
-      "A multiplayer bingo game: a host opens a room, players join with a code, and numbers get called out live to everyone at once. Built with three other students for a parallel computing course. My part was UI/UX and the front end.",
+      "A multiplayer web game where a host creates a virtual room, players join by code, and called numbers are synchronized live to all participants in real time.",
     solution:
-      "A Next.js front end over a FastAPI back end communicating by WebSocket. Room state is guarded by per-room locks so concurrent joins and number calls stay consistent, and the team measured throughput under load with a k6 test suite covering single- and multi-room scenarios.",
+      "A Next.js front end over a FastAPI Python backend communicating over persistent WebSockets. Server state is guarded by per-room locks so concurrent joins and number draws stay consistent, verified under load with a k6 test suite covering single- and multi-room scenarios.",
     techStack: [
       "Next.js",
       "React",
@@ -140,12 +186,12 @@ export const projects: Project[] = [
       "k6",
     ],
     keyFeatures: [
-      "Room creation and join-by-code",
-      "Live number calling pushed to every player at once",
-      "Editable win patterns, locked once the first number is called",
-      "Called-number history with current and previous ball",
-      "Quick chat between players in a room",
-      "Per-room locking to keep concurrent room state consistent",
+      "Room creation and instant join by code",
+      "Live number calling broadcast simultaneously over WebSockets",
+      "Editable win-pattern builder locked on round start",
+      "Called-number history with current and previous ball indicators",
+      "In-room player quick chat",
+      "Per-room locking to maintain concurrent state integrity",
       "k6 load tests across single-room and multi-room scenarios",
     ],
     liveDemo: "https://lucky-bingo-frontend.vercel.app",
@@ -154,19 +200,19 @@ export const projects: Project[] = [
   },
   {
     slug: "gitcook",
-    index: 5,
+    index: 6,
     title: "GitCook",
     subtitle: "Food ordering platform with a Django REST backend",
     context: "Team project / two developers",
     role: "team",
     roleTitle: "UI/UX, front end, some back end",
     contribution:
-      "I designed the interface and built most of the front end: product detail pages, search, category filtering, pagination, and the checkout confirmation step. I went into the Django side where I had to, including a pass over the auth flow, which was firing more queries than it needed to.",
+      "Designed the user interface and built the frontend application: product detail pages, search, category filtering, pagination, cart and wishlist state, and checkout confirmation. Also contributed to the Django backend to optimize auth flows and query performance.",
     year: "2025-2026",
     summary:
-      "An online food ordering site: browse by category, search, add to a cart or wishlist, check out, track your order. Built with another developer over a long stretch of time. I handled the interface and most of the front end, and worked on the backend when I needed to.",
+      "An online food ordering platform where customers can browse dishes by category, search the menu, manage a cart or wishlist, and track orders through checkout.",
     solution:
-      "A React and Vite front end using TanStack Query for server state and Zustand for client state, talking to a Django REST Framework API. Authentication is JWT-based; product imagery is served from Cloudinary.",
+      "A React and Vite frontend using TanStack Query for server cache management and Zustand for client state, connected to a Django REST Framework API. Authentication is JWT-based; product imagery is served and transformed through Cloudinary.",
     techStack: [
       "React",
       "Vite",
@@ -182,10 +228,10 @@ export const projects: Project[] = [
     keyFeatures: [
       "Menu browsing with category filtering, search, and pagination",
       "Product detail pages with ratings and reviews",
-      "Cart, wishlist, and order history",
-      "Checkout with a payment confirmation flow",
+      "Cart, wishlist, and past order tracking",
+      "Checkout with payment confirmation workflow",
       "JWT authentication with account management",
-      "Cloudinary-backed media storage",
+      "Cloudinary-backed media storage and delivery",
     ],
     liveDemo: "https://git-cook.vercel.app",
     heroImage: "/projects/gitcook-photo.png",
@@ -193,7 +239,7 @@ export const projects: Project[] = [
   },
   {
     slug: "snappbooth",
-    index: 6,
+    index: 7,
     title: "SnappBooth",
     subtitle: "A photo booth that runs entirely in the browser",
     context: "Personal project",
@@ -201,9 +247,11 @@ export const projects: Project[] = [
     roleTitle: "Full stack, solo",
     year: "2026",
     summary:
-      "A photo booth that runs entirely in your browser, nothing to install. Turn on your camera, pick a filter, take a single shot or a three-photo strip. I built this alone, mostly to see how much of a real photo booth I could pull off with nothing but the browser.",
+      "A browser-based photobooth that allows users to capture photos, apply retro filters, and composite printable film strips directly on their device without installing software.",
+    contribution:
+      "Designed and built the application solo: engineered the real-time webcam feed with getUserMedia, programmed Canvas 2D image filter algorithms and strip compositing, and implemented local gallery storage using IndexedDB.",
     solution:
-      "Camera access through getUserMedia, with filters and strip composition done on a Canvas 2D context and exported with toDataURL. Captures persist locally in IndexedDB so a session gallery survives a reload.",
+      "Direct camera streaming through the MediaDevices API, with real-time filters and strip composition executed on an offscreen Canvas 2D context and exported as data URLs. Captures persist locally in IndexedDB so session galleries survive page reloads.",
     techStack: [
       "Next.js",
       "React",
@@ -216,11 +264,11 @@ export const projects: Project[] = [
     ],
     keyFeatures: [
       "Live webcam preview with real-time filter selection",
-      "Twelve filters, including black and white, sepia, noir, and vintage",
-      "Single-shot and three-frame film strip modes",
+      "Twelve filters including black and white, sepia, noir, and vintage",
+      "Single-shot and three-frame vertical film strip modes",
       "Decorative strip frames composited on canvas",
       "Session gallery persisted in IndexedDB",
-      "Download to device or copy to clipboard",
+      "Download to device or copy directly to clipboard",
     ],
     github: "https://github.com/msallsundaee/SnappBooth",
     liveDemo: "https://snapp-booth.vercel.app",
@@ -229,25 +277,26 @@ export const projects: Project[] = [
   },
   {
     slug: "geoexplore",
-    index: 7,
+    index: 8,
     title: "GeoExplore",
     subtitle: "A country information browser built on the REST Countries API",
     context: "Team project",
     role: "team",
     roleTitle: "Frontend developer",
     contribution:
-      "I was the frontend developer: the search and filter interface, the endpoint query tool, and the dark mode toggle.",
+      "Built the frontend interface: created the global search and multi-parameter filtering controls, population sorting tables, dark mode toggle, and the interactive endpoint query tool.",
     year: "2026",
     summary:
-      "Browse and search countries by name, language, or region, sort the list by population, and query REST Countries API endpoints directly from the interface. Built with a team; I worked on the front end.",
+      "An interactive reference tool to search and compare country statistics worldwide by region, language, and population, featuring live API inspection.",
     solution:
-      "A Next.js app with a component library built on Radix UI and Tailwind CSS, calling the REST Countries API directly from the client. Filtering and sorting run against the fetched country list, and a separate endpoint search panel lets you run a raw query against a chosen REST Countries endpoint and see the result.",
+      "A Next.js application built with Radix UI primitives and Tailwind CSS, querying the REST Countries API directly from the client. Filtering and sorting run against the fetched dataset, and a dedicated tester panel lets users execute raw queries against chosen endpoints.",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS v4", "Radix UI", "Vitest"],
     keyFeatures: [
-      "Search and filter countries by name, language, and region",
-      "Sort the country list by population",
-      "Direct REST Countries endpoint query tool",
-      "Dark mode",
+      "Search and filter countries by name, language, and geographical region",
+      "Sort country lists dynamically by population and area",
+      "Direct REST Countries endpoint query tool with formatted response viewer",
+      "Full dark and light mode support",
+      "Component test coverage with Vitest",
     ],
     liveDemo: "https://geo-explore-eight.vercel.app",
     heroImage: "/projects/geoexplore-cover.png",
@@ -255,19 +304,19 @@ export const projects: Project[] = [
   },
   {
     slug: "lens",
-    index: 8,
+    index: 9,
     title: "LENS",
     subtitle: "Automated ID scanning system for library entry logging",
     context: "Team project",
     role: "team",
     roleTitle: "Frontend developer",
     contribution:
-      "I was the frontend developer, building the sign-in flow and the interface staff use to review and export entry records.",
+      "Built the frontend application: implemented the automated barcode and ID scanning kiosk flow, the daily entry records dashboard for library staff, and the administrative export tools.",
     year: "2025-2026",
     summary:
-      "The Library Entry Notation System (LENS) scans student and faculty IDs to record library entries automatically, replacing a manual logbook at USTP-CDO. Staff can review the day's entries and export them from an admin view. Built with a team; I worked on the front end.",
+      "The Library Entry Notation System (LENS) automates student and faculty library check-ins at USTP-CDO using barcode and ID scanning, replacing paper logbooks with digital tracking.",
     solution:
-      "A React and Vite front end using TanStack Query for server state and React Router for navigation, talking to a separate backend that handles the ID scanning and record storage.",
+      "A React and Vite frontend using TanStack Query for server state caching and React Router for view navigation, communicating with an attendance service that validates scanned student IDs and persists entry timestamps.",
     techStack: [
       "React",
       "TypeScript",
@@ -278,9 +327,10 @@ export const projects: Project[] = [
       "Radix UI",
     ],
     keyFeatures: [
-      "ID scan sign-in for students and faculty",
-      "Daily entry records view for library staff",
-      "Export of entry records",
+      "Barcode and student ID scan sign-in for university students and faculty",
+      "Live daily entry logs view for library administrators",
+      "Filtered CSV export of attendance records",
+      "Accessible kiosk interface built with Radix UI and Tailwind CSS",
     ],
     liveDemo: "https://im-library-frontend.vercel.app",
     heroImage: "/projects/lens-cover.png",
