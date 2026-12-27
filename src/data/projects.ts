@@ -336,6 +336,45 @@ export const projects: Project[] = [
     heroImage: "/projects/lens-cover.png",
     gallery: ["/projects/lens-cover.png"],
   },
+  {
+    slug: "flashcardx",
+    index: 10,
+    title: "flashcardx",
+    subtitle: "An Anki-style study app that runs entirely in the browser",
+    context: "Personal project",
+    role: "solo",
+    roleTitle: "Design and front end, solo",
+    year: "2026",
+    summary:
+      "A spaced-repetition study app for reviewer decks. Cards are answered, rated, and rescheduled on the device itself, with no account and no server.",
+    contribution:
+      "Designed and built the application solo: wrote the spaced-repetition scheduler, the in-browser Anki file importer, the study and review screens, and the offline support.",
+    solution:
+      "A statically exported Next.js app deployed to Vercel. Anki .apkg files are unzipped with fflate and read with sql.js running in WebAssembly, decks are stored in IndexedDB, and review progress is kept in localStorage. Scheduling is a small SM-2 variant using Anki's four ratings.",
+    techStack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Base UI",
+      "sql.js",
+      "WebAssembly",
+      "IndexedDB",
+      "Service Worker",
+      "Node test runner",
+    ],
+    keyFeatures: [
+      "Multiple-choice and flip cards rated Again, Hard, Good, or Easy",
+      "Spaced-repetition scheduling with the next interval shown on each rating button",
+      "Import of any Anki .apkg deck, parsed entirely in the browser",
+      "Per-deck progress with cards missed today, most-missed cards, and flagged cards",
+      "Flag a card, add a note, or correct its answer while studying",
+      "Keyboard shortcuts for answering, rating, and undo",
+      "Works offline once loaded",
+    ],
+    github: "https://github.com/msallsundaee/flashcardx",
+    liveDemo: "https://flashcardx.bea-b.site",
+    gallery: [],
+  },
 ];
 
 export function getFeaturedProject(): Project {
